@@ -1242,12 +1242,13 @@ const FEAT=2; // 大きく見せる1本
 const rt=i=>Math.max(1,Math.round(D[i].ch.reduce((a,c)=>a+c.p.join('').length,0)/500));
 const nch=i=>D[i].ch.length;
 const pad=n=>String(n).padStart(2,'0');
-const AMB={nakamura:'RED中村',muraoka:'村岡昌憲',hamamoto:'濱本国彦',kanamaru:'金丸竜児',sasaki:'佐々木俊'};
-const PPL=[['nakamura'],['muraoka','nakamura'],['hamamoto','kanamaru','sasaki']];
+const AMB={nakamura:'RED中村',muraoka:'村岡昌憲',hamamoto:'濱本国彦',kanamaru:'金丸竜児',sasaki:'佐々木俊',nakashima:'中嶋康文',hayashi:'林準悟'};
+const LNK={nakamura:'https://www.apiajapan.com/ambassador/yusuke_nakamura/',muraoka:'https://www.apiajapan.com/ambassador/masanori_muraoka/',hamamoto:'https://www.apiajapan.com/ambassador/kunihiko_hamamoto/',kanamaru:'https://www.apiajapan.com/ambassador/ryuji_kanamaru/',nakashima:'https://www.apiajapan.com/ambassador/yasufumi_nakashima/',hayashi:'https://www.apiajapan.com/ambassador/jungo_hayashi/'};
+const PPL=[['nakamura'],['muraoka','nakamura'],['hamamoto','kanamaru','nakashima','hayashi']];
 const SER=['ORIGIN','DESIGN','ENCOUNTERS','FOOJIN’AD'];
 const ser=i=>`<div class="s2-ser">`+SER.map((s,k)=>k===3?`<a href="foojin-ad/"><i>04</i>${s}</a>`:`<button data-i="${k}" class="${k===i?'s2-cur':''}"><i>${pad(k+1)}</i>${s}</button>`).join('')+`</div>`;
 const av=i=>`<span class="s2-av">`+PPL[i].map(id=>`<img src="images/ambassador/${id}.jpg" alt="${AMB[id]}" loading="lazy">`).join('')+`</span>`;
-const ppl=i=>`<div class="s2-ppl"><div class="s2-pl">この物語に登場する人</div><div class="s2-pr">`+PPL[i].map(id=>`<span><img src="images/ambassador/${id}.jpg" alt="" loading="lazy"><b>${AMB[id]}</b></span>`).join('')+`</div></div>`;
+const ppl=i=>`<div class="s2-ppl"><div class="s2-pl">この物語に登場する人</div><div class="s2-pr">`+PPL[i].map(id=>{const t=`<img src="images/ambassador/${id}.jpg" alt="" loading="lazy"><b>${AMB[id]}</b>`;return LNK[id]?`<a href="${LNK[id]}" target="_blank" rel="noopener">${t}</a>`:`<span>${t}</span>`}).join('')+`</div></div>`;
 const card=(i,f)=>{const d=D[i],m=META[i];
  const meta=`<div class="s2-meta"><span>約<b>${rt(i)}</b>分で読める</span><span><b>${nch(i)}</b> CHAPTERS</span></div>`;
  if(f)return `<button class="s2-ft" data-i="${i}"><div class="s2-im"><img src="${m.img}" alt=""></div><div class="s2-bd"><div class="s2-fl"><i>FEATURED</i>STORY ${pad(i+1)}</div><h3>${d.t}</h3><div class="s2-jp">${d.jp}</div><div class="s2-q">${m.q}<small>— ${m.qs}</small></div><p class="s2-sub">${d.sub}</p>${meta}<span class="s2-go">このストーリーを読む<i>→</i></span></div></button>`;
@@ -1382,9 +1383,11 @@ a.s2-nxt{color:inherit;text-decoration:none}
 .s2-ppl{margin-bottom:34px}
 .s2-pl{font-family:var(--disp);letter-spacing:.3em;font-size:11px;color:var(--red);margin-bottom:12px}
 .s2-pr{display:flex;flex-wrap:wrap;gap:12px 22px}
-.s2-pr span{display:flex;align-items:center;gap:10px;font-size:13px}
+.s2-pr span,.s2-pr a{display:flex;align-items:center;gap:10px;font-size:13px}
 .s2-pr img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid rgba(255,255,255,.25)}
 .s2-pr b{font-weight:700;letter-spacing:.04em}
+.s2-pr a{color:inherit;text-decoration:none;font-size:13px}
+.s2-pr a:hover b{text-decoration:underline}
 </style>
 </body>
 </html>
