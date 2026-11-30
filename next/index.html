@@ -1098,11 +1098,11 @@ addEventListener('scroll',onScroll,{passive:true});tr.addEventListener('scroll',
 /* ---------- scan: ROD TECHNOLOGY (出典: apiajapan.com/s/rod/foojin-z-6th/) ---------- */
 const FZ='https://www.apiajapan.com/static/assets/images/foojin-z-2025/';
 const ST=[
- {k:"X-FORCE100",t:"カーボン含有率100.0%。",d:"業界初の製法。45°にクロスしたカーボン繊維を1枚のプリプレグで成型し、グラススクリームを排除。ティップブレの収束と感度を引き上げる。",bg:"pro-x-force100.jpg",fig:"img-xforce.jpg",sp:[["CARBON","100.0%"],["CROSS","45°"],["GLASS SCRIM","0"]],bx:[[18,30,38,36,"45° CROSS CARBON"],[52,50,30,28,"PURE CARBON 100%"]]},
- {k:"TORAYCA® 3rd GEN",t:"第3世代カーボンだけで。",d:"超高弾性M46X、高弾性M40X、中弾性T1100G。3つの先端素材が出揃い、Foojin'Z 6thは第3世代カーボンのみで構成される。",bg:"pro-foozin-z.png",fig:"img-torayca.jpg",sp:[["M46X","46t"],["M40X","40t"],["T1100G","33t"]],bx:[[10,18,62,60,"TORAYCA® M46X / M40X / T1100G"]]},
- {k:"NANO JOINT",t:"継ぎ目を、感じさせない。",d:"NANOALLOY®技術を採用したアピア独自のジョイント。<br>超高精度研磨のPut-in方式で、印籠継を超えるパフォーマンスを実現。",bg:"pro-nano-joint.jpg",fig:null,sp:[["PUT-IN","SYSTEM"],["NANOALLOY®","TECH"]],bx:[[22,34,44,34,"NANO JOINT / PUT-IN"]]},
- {k:"SHIELD TECH",t:"ブランクを保護する|特殊テープ|「シールドテック」",d:"APIAオリジナルフィニッシュである「シールドテック」は、外傷からブランクを守るために、薄く、擦れに強い特殊なテープを全長に巻き上げました。",bg:"pro-shield-tech-light.jpg",fig:null,sp:[["SHIELD TECH","TAPE"],["WRAP","FULL LENGTH"]],bx:[[20,36,60,14,"SHIELD TECH"]]},
- {k:"FUJI TORZITE",t:"軽く、滑らかに。",d:"軽量で滑りのいいFUJIチタンフレーム「TORZITE」リングを全機種に搭載。",bg:"pro-torzite.jpg",fig:null,sp:[["FRAME","TITANIUM"],["RING","TORZITE"]],bx:[[28,28,22,38,"FUJI TORZITE"]]}
+ {k:"X-FORCE100",t:"カーボン含有率|100.0%",d:"業界初の製法。45°にクロスしたカーボン繊維を1枚のプリプレグで成型し、グラススクリームを排除。ティップブレの収束と感度を引き上げる。",bg:"pro-x-force100.jpg",fig:"img-xforce.jpg",sp:[["CARBON","100.0%"],["CROSS","45°"],["GLASS SCRIM","0"]],bx:[[18,30,38,36,"45° CROSS CARBON"],[52,50,30,28,"PURE CARBON 100%"]]},
+ {k:"TORAYCA® 3rd GEN",t:"|第3世代カーボンだけで",d:"超高弾性M46X、高弾性M40X、中弾性T1100G。3つの先端素材が出揃い、Foojin'Z 6thは第3世代カーボンのみで構成される。",bg:"pro-foozin-z.png",fig:"img-torayca.jpg",sp:[["M46X","46t"],["M40X","40t"],["T1100G","33t"]],bx:[[10,18,62,60,"TORAYCA® M46X / M40X / T1100G"]]},
+ {k:"NANO JOINT",t:"継ぎ目を、|感じさせない",d:"NANOALLOY®技術を採用したアピア独自のジョイント。<br>超高精度研磨のPut-in方式で、印籠継を超えるパフォーマンスを実現。",bg:"pro-nano-joint.jpg",fig:null,sp:[["PUT-IN","SYSTEM"],["NANOALLOY®","TECH"]],bx:[[22,34,44,34,"NANO JOINT / PUT-IN"]]},
+ {k:"SHIELD TECH",t:"ブランクを保護する|特殊テープ",d:"APIAオリジナルフィニッシュである「シールドテック」は、外傷からブランクを守るために、薄く、擦れに強い特殊なテープを全長に巻き上げました。",bg:"pro-shield-tech-light.jpg",fig:null,sp:[["SHIELD TECH","TAPE"],["WRAP","FULL LENGTH"]],bx:[[20,36,60,14,"SHIELD TECH"]]},
+ {k:"FUJI TORZITE",t:"軽く、|滑らかに",d:"軽量で滑りのいいFUJIチタンフレーム「TORZITE」リングを全機種に搭載。",bg:"pro-torzite.jpg",fig:null,sp:[["FRAME","TITANIUM"],["RING","TORZITE"]],bx:[[28,28,22,38,"FUJI TORZITE"]]}
 ];
 const lys=document.getElementById('lys');lys.innerHTML=ST.map(x=>`<div class="ly"><div class="lph" style="background-image:url('${FZ}${x.bg}')"></div><div class="xr" style="background-image:url('${FZ}${x.bg}')"></div></div>`).join('');
 const layers=[...lys.children],bxsEl=document.getElementById('bxs'),hud=document.getElementById('hud');
@@ -1112,7 +1112,7 @@ let sw,sh,cs=-1;function srs(){sw=scv.width=scv.offsetWidth;sh=scv.height=scv.of
 let tkn=-1;
 function buildTyped(T){const seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('ja',{granularity:'word'}):null;
  const parts=[];let c='';const flush=()=>{if(c){parts.push(c);c=''}};
- if(T.includes('|')){T.split('|').forEach(x=>parts.push(x))}else if(seg){for(const w of seg.segment(T)){if(c&&(c+w.segment).length>9&&!/^[、。，．]/.test(w.segment)){if(/[「『（(]$/.test(c)&&c.length>1){const ob=c.slice(-1);c=c.slice(0,-1);flush();c=ob}else flush()}c+=w.segment;if(/[、。]$/.test(w.segment))flush()}flush()}else parts.push(T);
+ if(T.includes('|')){T.split('|').filter(Boolean).forEach(x=>parts.push(x))}else if(seg){for(const w of seg.segment(T)){if(c&&(c+w.segment).length>9&&!/^[、。，．]/.test(w.segment)){if(/[「『（(]$/.test(c)&&c.length>1){const ob=c.slice(-1);c=c.slice(0,-1);flush();c=ob}else flush()}c+=w.segment;if(/[、。]$/.test(w.segment))flush()}flush()}else parts.push(T);
  let idx=0;typed.innerHTML=parts.map(p=>'<span class="ph">'+[...p].map(ch=>'<span class="c" data-i="'+(idx++)+'">'+ch+'</span>').join('')+'</span>').join('');
  typed._n=idx;tkn=-1}
 function setStage(i){cs=i;const x=ST[i];
