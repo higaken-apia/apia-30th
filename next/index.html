@@ -1100,8 +1100,8 @@ const FZ='https://www.apiajapan.com/static/assets/images/foojin-z-2025/';
 const ST=[
  {k:"X-FORCE100",t:"カーボン含有率100.0%。",d:"業界初の製法。45°にクロスしたカーボン繊維を1枚のプリプレグで成型し、グラススクリームを排除。ティップブレの収束と感度を引き上げる。",bg:"pro-x-force100.jpg",fig:"img-xforce.jpg",sp:[["CARBON","100.0%"],["CROSS","45°"],["GLASS SCRIM","0"]],bx:[[18,30,38,36,"45° CROSS CARBON"],[52,50,30,28,"PURE CARBON 100%"]]},
  {k:"TORAYCA® 3rd GEN",t:"第3世代カーボンだけで。",d:"超高弾性M46X、高弾性M40X、中弾性T1100G。3つの先端素材が出揃い、Foojin'Z 6thは第3世代カーボンのみで構成される。",bg:"pro-foozin-z.png",fig:"img-torayca.jpg",sp:[["M46X","46t"],["M40X","40t"],["T1100G","33t"]],bx:[[10,18,62,60,"TORAYCA® M46X / M40X / T1100G"]]},
- {k:"NANO JOINT",t:"継ぎ目を、感じさせない。",d:"NANOALLOY®技術を採用したアピア独自のジョイント。超高精度研磨のPut-in方式で、印籠継を超えるパフォーマンスを実現。",bg:"pro-nano-joint.jpg",fig:null,sp:[["PUT-IN","SYSTEM"],["NANOALLOY®","TECH"]],bx:[[22,34,44,34,"NANO JOINT / PUT-IN"]]},
- {k:"SHIELD TECH Light",t:"軽さと強さを両立する外装。",d:"繊細なブランクを守る特殊テープ「シールドテックライト」。アンサンドフィニッシュで、強い外装と極限の感度を両立。",bg:"pro-shield-tech-light.jpg",fig:null,sp:[["SHIELD TECH","LIGHT"],["FINISH","UNSANDED"]],bx:[[20,36,60,14,"SHIELD TECH LIGHT"]]},
+ {k:"NANO JOINT",t:"継ぎ目を、感じさせない。",d:"NANOALLOY®技術を採用したアピア独自のジョイント。<br>超高精度研磨のPut-in方式で、印籠継を超えるパフォーマンスを実現。",bg:"pro-nano-joint.jpg",fig:null,sp:[["PUT-IN","SYSTEM"],["NANOALLOY®","TECH"]],bx:[[22,34,44,34,"NANO JOINT / PUT-IN"]]},
+ {k:"SHIELD TECH",t:"ブランクを保護する特殊テープ「シールドテック」",d:"APIAオリジナルフィニッシュである「シールドテック」は、外傷からブランクを守るために、薄く、擦れに強い特殊なテープを全長に巻き上げました。",bg:"pro-shield-tech-light.jpg",fig:null,sp:[["SHIELD TECH","TAPE"],["WRAP","FULL LENGTH"]],bx:[[20,36,60,14,"SHIELD TECH"]]},
  {k:"FUJI TORZITE",t:"軽く、滑らかに。",d:"軽量で滑りのいいFUJIチタンフレーム「TORZITE」リングを全機種に搭載。",bg:"pro-torzite.jpg",fig:null,sp:[["FRAME","TITANIUM"],["RING","TORZITE"]],bx:[[28,28,22,38,"FUJI TORZITE"]]}
 ];
 const lys=document.getElementById('lys');lys.innerHTML=ST.map(x=>`<div class="ly"><div class="lph" style="background-image:url('${FZ}${x.bg}')"></div><div class="xr" style="background-image:url('${FZ}${x.bg}')"></div></div>`).join('');
@@ -1120,7 +1120,7 @@ function setStage(i){cs=i;const x=ST[i];
  [...hud.children].forEach((h,j)=>h.classList.toggle('on',j===i));
  buildTyped(x.t);
  document.getElementById('tag').textContent='◼ 0'+(i+1)+' / 0'+ST.length+' — '+x.k;
- document.getElementById('desc').textContent=x.d;phrase(document.getElementById('desc'));
+ document.getElementById('desc').innerHTML=x.d;phrase(document.getElementById('desc'));
  document.getElementById('specs').innerHTML=x.sp.map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
  bxsEl.innerHTML=x.bx.map(b=>`<div class="bx" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"><span>${b[4]}</span></div>`).join('');
  if(x.fig){pimg.src=FZ+x.fig;} panel.classList.remove('on');
