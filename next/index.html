@@ -1096,11 +1096,12 @@ addEventListener('scroll',onScroll,{passive:true});tr.addEventListener('scroll',
 const FZ='https://www.apiajapan.com/static/assets/images/foojin-z-2025/';
 const ST=[
  {k:"X-FORCE100",t:"カーボン含有率|100.0%",d:"業界初の製法。45°にクロスしたカーボン繊維を1枚のプリプレグで成型し、グラススクリームを排除。ティップブレの収束と感度を引き上げる。",bg:"pro-x-force100.jpg",fig:"img-xforce.jpg",sp:[["CARBON","100.0%"],["CROSS","45°"],["GLASS SCRIM","0"]],bx:[[18,30,38,36,"45° CROSS CARBON"],[52,50,30,28,"PURE CARBON 100%"]]},
- {k:"TORAYCA® 3rd GEN",t:"|第3世代カーボンだけで",d:"超高弾性M46X、高弾性M40X、中弾性T1100G。3つの先端素材が出揃い、Foojin'Z 6thは第3世代カーボンのみで構成される。",bg:"pro-foozin-z.png",fig:"img-torayca.jpg",sp:[["M46X","46t"],["M40X","40t"],["T1100G","33t"]],bx:[[10,18,62,60,"TORAYCA® M46X / M40X / T1100G"]]},
+ {k:"TORAYCA® 3rd GEN",t:"|第3世代カーボンだけで",d:"超高弾性M46X、高弾性M40X、中弾性T1100G。3つの先端素材が出揃い、Foojin'Z 6thは第3世代カーボンのみで構成される。",sd:"超高弾性M46X、高弾性M40X、中弾性T1100G。先端素材の投入がアングラーを未踏の領域へと誘います。",bg:"pro-foozin-z.png",fig:"img-torayca.jpg",sp:[["M46X","46t"],["M40X","40t"],["T1100G","33t"]],bx:[[10,18,62,60,"TORAYCA® M46X / M40X / T1100G"]]},
  {k:"NANO JOINT",t:"継ぎ目を、|感じさせない",d:"NANOALLOY®技術を採用したアピア独自のジョイント。<br>超高精度研磨のPut-in方式で、印籠継を超えるパフォーマンスを実現。",bg:"pro-nano-joint.jpg",fig:null,sp:[["PUT-IN","SYSTEM"],["NANOALLOY®","TECH"]],bx:[[22,34,44,34,"NANO JOINT / PUT-IN"]]},
- {k:"SHIELD TECH",t:"ブランクを保護する|特殊テープ",d:"APIAオリジナルフィニッシュである「シールドテック」は、外傷からブランクを守るために、薄く、擦れに強い特殊なテープを全長に巻き上げました。",bg:"pro-shield-tech-light.jpg",fig:null,sp:[["SHIELD TECH","TAPE"],["WRAP","FULL LENGTH"]],bx:[[20,36,60,14,"SHIELD TECH"]]},
+ {k:"SHIELD TECH",t:"ブランクを保護する|特殊テープ",d:"APIAオリジナルフィニッシュである「シールドテック」は、外傷からブランクを守るために、薄く、擦れに強い特殊なテープを全長に巻き上げました。",sd:"外傷からブランクを守るために、薄く、擦れに強い特殊なテープを全長に巻き上げた、APIAオリジナルフィニッシュ「シールドテック」",bg:"pro-shield-tech-light.jpg",fig:null,sp:[["SHIELD TECH","TAPE"],["WRAP","FULL LENGTH"]],bx:[[20,36,60,14,"SHIELD TECH"]]},
  {k:"FUJI TORZITE",t:"軽く、|滑らかに",d:"軽量で滑りのいいFUJIチタンフレーム「TORZITE」リングを全機種に搭載。",bg:"pro-torzite.jpg",fig:null,sp:[["FRAME","TITANIUM"],["RING","TORZITE"]],bx:[[28,28,22,38,"FUJI TORZITE"]]}
 ];
+if(innerWidth<=820)ST.splice(4,1);
 const lys=document.getElementById('lys');lys.innerHTML=ST.map(x=>`<div class="ly"><div class="lph" style="background-image:url('${FZ}${x.bg}')"></div><div class="xr" style="background-image:url('${FZ}${x.bg}')"></div></div>`).join('');
 const layers=[...lys.children],bxsEl=document.getElementById('bxs'),hud=document.getElementById('hud');
 hud.innerHTML=ST.map((x,i)=>`<div>0${i+1} ${x.k}</div>`).join('');
@@ -1117,7 +1118,7 @@ function setStage(i){cs=i;const x=ST[i];
  [...hud.children].forEach((h,j)=>h.classList.toggle('on',j===i));
  buildTyped(x.t);
  document.getElementById('tag').textContent='◼ 0'+(i+1)+' / 0'+ST.length+' — '+x.k;
- document.getElementById('desc').innerHTML=x.d;if(innerWidth>820)phrase(document.getElementById('desc'));
+ document.getElementById('desc').innerHTML=(innerWidth<=820&&x.sd)?x.sd:x.d;if(innerWidth>820)phrase(document.getElementById('desc'));
  document.getElementById('specs').innerHTML=x.sp.map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
  bxsEl.innerHTML=x.bx.map(b=>`<div class="bx" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"><span>${b[4]}</span></div>`).join('');
  if(x.fig){pimg.src=FZ+x.fig;} panel.classList.remove('on');
@@ -1466,6 +1467,17 @@ a.s2-nxt{color:inherit;text-decoration:none}
  .hs .hc .yy{font-size:40px!important;padding:10px 18px 0!important}
  .hs .hc .cap{height:128px!important;overflow:visible!important;padding:10px 18px!important;font-size:14px!important;line-height:1.6!important}
  .hs .hc .im{padding:4px 18px!important}
+}
+</style>
+<style id="m4-css">
+@media(max-width:820px){
+ .hs .hc.chap{height:320px!important;justify-content:flex-end}
+ .hs .hc.chap h3{font-size:20px!important;line-height:1.35!important}
+ .hs .hc.chap p{font-size:13px!important;line-height:1.7!important}
+ .hs .hc.chap .cn{font-size:11px!important}
+ .s2-cd h3{font-size:min(20px,4.2vw)!important;white-space:nowrap}
+ .s2-cd .s2-jp{min-height:3.1em}
+ .s2-cd .s2-go{margin-top:auto!important}
 }
 </style>
 </body>
