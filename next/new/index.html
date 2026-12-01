@@ -247,4 +247,55 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 .tk.lg .tki img.lb{height:30px!important}
 @media(max-width:820px){.tk.lg .tki img.lb{height:22px!important}}
 </style>
+<style id="m2-css">
+.mq .row{animation:none!important;will-change:auto!important}
+.fdtrack{animation:none!important}
+.tk .tki{animation:none!important}
+.tk{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(max-width:820px){
+ .phero.fd,.phero.nw{display:block!important;min-height:0!important;padding:112px 0 0!important}
+ .phero.fd .tk,.phero.nw .tk{position:relative!important;left:auto;right:auto;bottom:auto;margin-top:34px}
+}
+@media(max-width:820px){
+ .ng{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;scroll-snap-type:none!important;gap:10px!important;margin:0!important;padding:0!important}
+ .ng>.np{flex:none!important;min-width:0}
+ .spsw{display:none!important}
+ .np .mb{padding:10px 10px 14px}
+ .np .mb h3{font-size:13px;line-height:1.5}
+ .np .mb .pr{font-size:10.5px;line-height:1.6}
+ .np .more{font-size:11px;letter-spacing:.12em}
+ .np .idx{font-size:15px}.np .idx i{font-size:9px}
+ .np .ntag{font-size:9px;padding:2px 7px;letter-spacing:.15em}
+ .np .nb{padding:8px 9px}
+ .np .sl .ar{width:28px;height:28px;font-size:13px}
+ .np .cst b{font-size:15px;letter-spacing:.16em}
+ .np .cst small{font-size:9px}
+}
+</style>
+<script id="drv-js">
+(function(){
+ var items=[],hov=window.matchMedia&&matchMedia('(hover:hover)').matches;
+ function add(box,inner,secs,tf){
+  if(!box||!inner)return;
+  var o={box:box,inner:inner,secs:secs,tf:tf,x:0,half:0,vis:true,pause:false};
+  o.calc=function(){var k=inner.children,n=k.length>>1;o.half=n<1?0:(k[n].offsetLeft-k[0].offsetLeft)};
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){o.vis=e[0].isIntersecting},{rootMargin:'120px'}).observe(box)}
+  if(hov){box.addEventListener('mouseenter',function(){o.pause=true});box.addEventListener('mouseleave',function(){o.pause=false})}
+  items.push(o);
+ }
+ document.querySelectorAll('.tk').forEach(function(t){add(t,t.querySelector('.tki'),38,true)});
+ add(document.querySelector('.mq'),document.getElementById('mq'),90,false);
+ add(document.querySelector('.fdstrip'),document.querySelector('.fdtrack'),55,false);
+ document.querySelectorAll('.fdtrack img,.tk img').forEach(function(i){i.loading='eager'});
+ function calcAll(){items.forEach(function(o){o.calc()})}
+ calcAll();addEventListener('load',calcAll);addEventListener('resize',calcAll);setInterval(calcAll,2500);
+ var t0=performance.now();
+ function loop(t){var dt=Math.min(.1,(t-t0)/1000);t0=t;
+  for(var i=0;i<items.length;i++){var o=items[i];if(!o.vis||o.pause||!o.half)continue;
+   o.x=(o.x+o.half/o.secs*dt)%o.half;
+   if(o.tf)o.inner.style.transform='translate3d('+(-o.x)+'px,0,0)';else o.box.scrollLeft=o.x}
+  requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+})();
+</script>
 </body></html>
