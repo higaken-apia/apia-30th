@@ -1182,37 +1182,47 @@ document.querySelectorAll('p,li,h3,h4,.cap,.l,.nm,.lead,.copy,.tag,.cdesc').forE
  document.getElementById('cv').style.display='none';
  const prods=H.filter(Array.isArray).map(h=>h[2]).filter(Boolean).map(f=>[B+f,1]).concat(P.map(p=>[S+p[4],1]));
  const fish=CATCH.map(u=>['images/catch/'+u,0]);
- const FEAT=["catch-01.jpg", "catch-09.jpg", "catch-12.jpg", "catch-15.jpg", "catch-17.jpg", "catch-19.jpg", "catch-20.jpg", "catch-21.jpg", "catch-27.jpg", "catch-28.jpg", "catch-34.jpg", "catch-35.jpg", "catch-37.jpg", "catch-40.jpg", "catch-44.jpg", "catch-45.jpg", "catch-48.jpg"];
+ /* 指定画像（添付の20枚）：特に目立たせる */
+ const FEAT=["catch-01.jpg","catch-03.jpg","catch-07.jpg","catch-08.jpg","catch-09.jpg","catch-10.jpg","catch-13.jpg","catch-14.jpg","catch-15.jpg","catch-17.jpg","catch-19.jpg","catch-20.jpg","catch-21.jpg","catch-25.jpg","catch-28.jpg","catch-37.jpg","catch-38.jpg","catch-39.jpg","catch-42.jpg","catch-43.jpg"];
  const mk=(u,f)=>u.concat([f]);
  const feat=[],rest=[];
  fish.forEach(f=>{(FEAT.indexOf(f[0].split('/').pop())>=0?feat:rest).push(mk(f,1))});
  prods.forEach(f=>rest.push(mk(f,0)));
- const pool=rest.concat(feat,feat,feat); /* 指定画像は出現頻度を約3倍に */
- const pick=()=>pool[Math.floor(Math.random()*pool.length)];
- const N=innerWidth<700?48:84,items=[];
- const first=feat.slice();while(first.length<N)first.push(pick());
- for(let i=first.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[first[i],first[j]]=[first[j],first[i]]}
- const ZN=-2800,ZF=380;
+ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ /* 1周ごとに、指定画像は2回・その他は1回ずつ出す袋。直近に出した画像は避ける（同じ画像の連続を防ぐ） */
+ let bag=[],recent=[];const RECENT=14;
+ const refill=()=>{bag=shuf(feat.concat(feat,rest))};
+ const pick=()=>{
+  if(!bag.length)refill();
+  let k=-1;
+  for(let i=0;i<bag.length;i++){if(recent.indexOf(bag[i][0])<0){k=i;break}}
+  if(k<0){refill();k=0}
+  const u=bag.splice(k,1)[0];recent.push(u[0]);if(recent.length>RECENT)recent.shift();return u;
+ };
+ const N=innerWidth<700?42:72,items=[];
+ const ZN=-2800,ZF=380,V=4; /* 全画像を同じ速度で流し、間隔を保つ＝途切れない */
  const W=()=>innerWidth<700?Math.min(innerWidth*.46,200):Math.min(innerWidth*.22,330);
  function place(it,z){
-  const th=Math.random()*Math.PI*2,rx=innerWidth*(.30+Math.random()*.2),ry=innerHeight*(.26+Math.random()*.18);
-  it.x=Math.cos(th)*rx;it.y=Math.sin(th)*ry;it.z=z;it.v=3.4+Math.random()*2.6;it.r=(Math.random()-.5)*10;
-  it.el.style.setProperty('--w',W()*(it.feat?(1.25+Math.random()*.35):(.8+Math.random()*.5))+'px');
+  const th=Math.random()*Math.PI*2,rx=innerWidth*(.28+Math.random()*.24),ry=innerHeight*(.24+Math.random()*.22);
+  it.x=Math.cos(th)*rx;it.y=Math.sin(th)*ry;it.z=z;it.r=(Math.random()-.5)*10;
+  it.el.style.setProperty('--w',W()*(it.feat?(1.3+Math.random()*.4):(.8+Math.random()*.5))+'px');
  }
  function setSrc(it,u){it.feat=!!u[2];it.el.src=u[0];it.el.className=(u[1]?'prod':'')+(u[2]?' feat':'')}
  for(let i=0;i<N;i++){
-  const el=document.createElement('img');el.alt='';
-  el.onerror=()=>{el.style.display='none';el.dataset.bad=1};
-  fly.appendChild(el);const it={el};setSrc(it,first[i]);place(it,ZN+(ZF-ZN)*(i/N));items.push(it);
+  const el=document.createElement('img');el.alt='';el.decoding='async';
+  const it={el,tries:0};
+  /* 読み込み失敗時は別の画像に差し替え、枚数を減らさない */
+  el.onerror=()=>{if(it.tries++<6){setSrc(it,pick())}else{el.style.opacity=0}};
+  fly.appendChild(el);setSrc(it,pick());place(it,ZN+(ZF-ZN)*(i/N));items.push(it);
  }
  let last=performance.now();const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function frame(t){
   const dt=Math.min((t-last)/16.67,3);last=t;
   items.forEach(it=>{
-   if(!still)it.z-=it.v*dt;
-   if(it.z<ZN){if(!it.el.dataset.bad)setSrc(it,pick());place(it,ZF)}
+   if(!still)it.z-=V*dt;
+   if(it.z<ZN){it.tries=0;setSrc(it,pick());place(it,it.z+(ZF-ZN))}
    const a=Math.min(Math.max((ZF-it.z)/260,0),1)*Math.min(Math.max((it.z-ZN)/800,0),1);
-   it.el.style.opacity=(a*(it.feat?1:.78)).toFixed(3);
+   it.el.style.opacity=(a*(it.feat?1:.7)).toFixed(3);
    it.el.style.transform='translate(-50%,-50%) translate3d('+it.x+'px,'+it.y+'px,'+it.z+'px) rotate('+it.r+'deg)';
   });
   requestAnimationFrame(frame);
@@ -1480,5 +1490,6 @@ a.s2-nxt{color:inherit;text-decoration:none}
  .s2-cd .s2-go{margin-top:auto!important}
 }
 </style>
+<style id="h1-css">.fly img{object-position:50% 22%;max-height:64vh}.fly img.feat{filter:contrast(1.06) saturate(1.05) brightness(1.08)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 0 36px rgba(230,0,19,.35)}.fly img.prod{object-position:50% 50%}</style>
 </body>
 </html>
