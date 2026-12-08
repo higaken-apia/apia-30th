@@ -1187,7 +1187,6 @@ document.querySelectorAll('p,li,h3,h4,.cap,.l,.nm,.lead,.copy,.tag,.cdesc').forE
  const mk=(u,f)=>u.concat([f]);
  const feat=[],rest=[];
  fish.forEach(f=>{(FEAT.indexOf(f[0].split('/').pop())>=0?feat:rest).push(mk(f,1))});
- prods.forEach(f=>rest.push(mk(f,0)));
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  /* 1周ごとに、指定画像は2回・その他は1回ずつ出す袋。直近に出した画像は避ける（同じ画像の連続を防ぐ） */
  let bag=[],recent=[];const RECENT=14;
