@@ -60,8 +60,9 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     <div class="box"><h2>抽選</h2>
       <button class="gold big" id="draw">抽選する</button>
       <div id="msg"></div>
-      <div class="row"><button id="void">直近の当選を無効にする（欠席など）</button></div>
-      <div class="small">無効にした番号は再抽選の対象に含まれません。無効後に「抽選する」で次の1名を選びます。</div>
+      <div class="row"><button class="gold" id="redraw" disabled>当選者が不在 → 同じ賞をもう一度抽選</button></div>
+      <div class="row" style="margin-top:8px"><button id="void">直近の当選を無効にするだけ（再抽選はしない）</button></div>
+      <div class="small">当選者がステージに現れないときは上のボタンを押すと、不在だった番号を無効にして同じ賞を引き直します。無効にした番号は二度と当選しません。当選者が現れたら、そのまま「抽選する」で次の賞へ進みます。</div>
       <table style="margin-top:12px"><thead><tr><th>賞</th><th>当選番号</th></tr></thead><tbody id="wl"><tr><td colspan="2" style="color:#777">まだありません</td></tr></tbody></table>
     </div>
     <div class="box"><h2>画面・QRコード</h2>
@@ -114,6 +115,9 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     if(pzSet!==key && document.activeElement!==$('pznames')){ pzSet=key; $('pznames').value=pn.length?pn.join('\n'):''; $('pznames').placeholder=pn.length?'':'例）\nAPIAオリジナルTシャツ\nステルスフック詰め合わせ\n（空欄のまま保存すると、現在の景品数「'+s.prizes+'」のまま変わりません）'; }
     $('cnt').textContent=s.count; $('pz').textContent='当選 '+s.winners.length+' / 景品 '+s.prizes;
     $('draw').disabled=(s.winners.length>=s.prizes)||s.count===0;
+    var nx=s.winners.length+1;
+    $('draw').textContent=(s.winners.length>=s.prizes)?'すべての賞を抽選済みです':('第'+nx+'賞'+(pn[nx-1]?'（'+pn[nx-1]+'）':'')+'を抽選する');
+    $('redraw').disabled=!s.winners.length;
     $('wl').innerHTML=s.winners.length?s.winners.map(function(w){return '<tr><td>第'+w.prize+'賞'+(pn[w.prize-1]?'<br><span style="font-size:12px;color:#aaa">'+pn[w.prize-1]+'</span>':'')+'</td><td class="n">'+w.number+'</td></tr>'}).join(''):'<tr><td colspan="2" style="color:#777">まだありません</td></tr>';
     if(qrFor!==cur){ qrFor=cur; var u=pageUrl('ticket.html',cur); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:220,height:220}); $('qrurl').textContent=u; }
   }
@@ -143,6 +147,16 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     $('draw').disabled=true; say('抽選中…');
     var r=await op('draw');
     say(r.ok?('第'+r.prize+'賞：'+r.number+' 番 が当選しました（投影画面に表示されます）'):('エラー：'+(r.error||'')));
+  };
+  $('redraw').onclick=async function(){
+    var last=cache&&cache.winners&&cache.winners.length?cache.winners[cache.winners.length-1]:null;
+    if(!last) return;
+    if(!confirm('第'+last.prize+'賞の '+last.number+' 番は不在として無効にし、同じ賞をもう一度抽選します。よろしいですか？')) return;
+    $('redraw').disabled=true; $('draw').disabled=true; say('再抽選中…');
+    var v=await op('void');
+    if(!v.ok){ say('エラー：'+(v.error||'')); return }
+    var r=await op('draw');
+    say(r.ok?('第'+r.prize+'賞：'+r.number+' 番 が当選しました（'+last.number+' 番は無効）'):('エラー：'+(r.error||'')+'（'+last.number+' 番は無効にしました）'));
   };
   $('void').onclick=async function(){
     if(!confirm('直近の当選を無効にします。よろしいですか？')) return;
