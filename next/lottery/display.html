@@ -31,6 +31,9 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vmin
 .chip b{font-family:"Oswald","Arial Narrow",sans-serif;font-size:5vmin;letter-spacing:.06em}
 .chip em{font-style:normal;font-size:1.8vmin;color:#cfcdc4;margin-left:.4vw}
 .empty{font-size:2.2vmin;color:#8a8880;align-self:center}
+.snd{position:fixed;right:1.4vmin;bottom:1.4vmin;z-index:20;background:rgba(0,0,0,.7);color:#f3dc9a;border:1px solid #c9a24b;padding:.9vmin 1.6vmin;font:inherit;font-size:1.8vmin;cursor:pointer;opacity:.85}
+.snd.need{background:#e60013;color:#fff;border-color:#e60013;animation:sp 1.4s infinite}
+@keyframes sp{50%{opacity:.45}}
 .conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .hl{display:flex;align-items:center;gap:2.4vw}
 .logo{height:10vmin;width:auto;display:block}
@@ -68,6 +71,7 @@ body.w main{align-items:center}
   <div class="big" id="big"><div class="pz" id="pz"></div><div class="num" id="num">---</div><div class="sub" id="sub"></div></div>
 </main>
 <div class="list" id="list"><span class="empty">当選番号がここに並びます</span></div>
+<button class="snd" id="snd">♪ 音を有効にする（クリック）</button>
 <canvas class="conf" id="conf"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="lottery.js"></script>
@@ -76,6 +80,24 @@ body.w main{align-items:center}
   var e=qs('e'), $=function(i){return document.getElementById(i)};
   var names=[], prev=null, busy=false, queue=[], last=null, qrDone=false, count=0, prizesTotal=0;
   function setJoin(on){ $('join').style.display=on?'flex':'none'; document.body.classList.toggle('w',on); }
+
+  /* ---------- 効果音（Web Audio・素材ファイル不要） ---------- */
+  var AC=null, sndOn=false, sndReady=false;
+  function ac(){ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(C) AC=new C(); } if(AC&&AC.state==='suspended') AC.resume(); return AC; }
+  function tone(f,t,dur,type,vol,f2){ var c=AC; if(!c) return; var o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05); }
+  function noise(t,dur,vol){ var c=AC; if(!c) return; var n=Math.floor(c.sampleRate*dur), b=c.createBuffer(1,n,c.sampleRate), x=b.getChannelData(0); for(var i=0;i<n;i++) x[i]=(Math.random()*2-1)*(1-i/n);
+    var s=c.createBufferSource(); s.buffer=b; var f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=5000; var g=c.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }
+  function sTick(){ if(!sndOn||!ac()) return; var t=AC.currentTime; tone(1500+Math.random()*250,t,0.045,'square',0.07); }
+  function sFan(){ if(!sndOn||!ac()) return; var t=AC.currentTime+0.05;
+    [523.25,659.25,783.99,1046.5].forEach(function(f,i){ tone(f,t+i*0.13,0.16,'triangle',0.22); tone(f*2,t+i*0.13,0.12,'square',0.05); });
+    var t2=t+0.55; [523.25,659.25,783.99,1046.5,1318.5].forEach(function(f){ tone(f,t2,1.4,'sawtooth',0.07); tone(f,t2,1.4,'triangle',0.12); });
+    noise(t2,1.2,0.35); tone(120,t2,0.5,'sine',0.35,45); }
+  function sRollStart(){ if(!sndOn||!ac()) return; var t=AC.currentTime; tone(300,t,0.5,'sawtooth',0.05,900); }
+  function setSnd(){ var b=$('snd'); b.classList.toggle('need',!sndReady); b.textContent=!sndReady?'♪ 音を有効にする（クリック）':(sndOn?'♪ 効果音：ON':'♪ 効果音：OFF'); }
+  $('snd').onclick=function(){ if(!sndReady){ sndReady=true; sndOn=true; ac(); sTick(); } else { sndOn=!sndOn; if(sndOn){ ac(); sTick(); } } setSnd(); };
+  addEventListener('keydown',function(ev){ if(ev.key==='m'||ev.key==='M') $('snd').click(); });
+  setSnd();
   function pn(p){return names[p-1]?names[p-1]:''}
   function pad(n){return ('000'+n).slice(-3)}
   function renderList(ws){
@@ -92,12 +114,12 @@ body.w main{align-items:center}
   }
   function roll(w,done){
     busy=true; setJoin(false); var b=$('big'); b.style.display='block'; b.classList.remove('final');
-    $('pz').textContent='第'+w.prize+'賞　抽選中…'; $('sub').textContent='';
+    $('pz').textContent='第'+w.prize+'賞　抽選中…'; $('sub').textContent=''; sRollStart();
     var max=Math.max(count,10), t0=performance.now(), dur=4200, last=0;
     (function f(t){
       var el=t-t0, gap=60+Math.pow(el/dur,2)*420;
-      if(el<dur){ if(t-last>gap){ last=t; $('num').textContent=pad(1+Math.floor(Math.random()*max)); } requestAnimationFrame(f); }
-      else { $('num').textContent=w.number; b.classList.add('final'); $('pz').textContent='第'+w.prize+'賞　当選'; $('sub').textContent=pn(w.prize)?pn(w.prize):'おめでとうございます！'; confetti(); setTimeout(function(){busy=false;done()},4500); }
+      if(el<dur){ if(t-last>gap){ last=t; $('num').textContent=pad(1+Math.floor(Math.random()*max)); sTick(); } requestAnimationFrame(f); }
+      else { $('num').textContent=w.number; sFan(); b.classList.add('final'); $('pz').textContent='第'+w.prize+'賞　当選'; $('sub').textContent=pn(w.prize)?pn(w.prize):'おめでとうございます！'; confetti(); setTimeout(function(){busy=false;done()},4500); }
     })(t0);
   }
   function next(){
