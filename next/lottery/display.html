@@ -42,6 +42,10 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vmin
 .steps li{display:flex;align-items:center;gap:1.2vw;font-size:3.4vmin;line-height:1.4}
 .steps li b{flex:0 0 auto;width:5.2vmin;height:5.2vmin;border-radius:50%;background:#c9a24b;color:#111;display:flex;align-items:center;justify-content:center;font-size:3vmin}
 .steps em{font-style:normal;color:#f3dc9a;font-weight:900}
+.jbadge{background:none!important;padding:0!important;font-size:13vmin!important;font-weight:900!important;letter-spacing:.03em!important;line-height:1.1;color:#fff!important;border-left:1.4vmin solid #e60013;padding-left:2.4vmin!important}
+.jtitle{font-size:4.6vmin!important;font-weight:700!important;line-height:1.5!important;color:#f3dc9a;letter-spacing:.04em}
+.jnote{font-size:4vmin;line-height:1.5}.jnote em{font-style:normal;color:#f3dc9a;font-weight:900}
+.jbadge{font-size:min(17vmin,9.5vw)!important}
 .cnt{margin:0;white-space:nowrap}
 body.w .logo{height:21vmin}
 body.w .evn{display:none}
@@ -54,14 +58,10 @@ body.w main{align-items:center}
 <header><div class="hl"><img class="logo" src="../images/30th/logo-yoko.png" alt="APIA 30th Anniversary 1997-2027" onerror="this.style.display='none'"><div><div class="brand">TALK SHOW ／ 抽選会</div><div class="evn" id="evn">　</div></div></div><div class="stat" id="stat">---</div></header>
 <main>
   <div class="join" id="join">
-    <div class="jbadge">TALK SHOW ／ 抽選会　受付中</div>
+    <div class="jbadge">TALK SHOW ／ 抽選会</div>
     <div class="jtitle" id="jtitle">　</div>
     <div class="jlow">
-      <ol class="steps">
-        <li><b>1</b><span>お配りした<em>用紙のQRコード</em>を、スマホで読み取る</span></li>
-        <li><b>2</b><span>表示された<em>番号</em>を、そのままお持ちください</span></li>
-        <li><b>3</b><span>この画面で<em>抽選</em>を行います</span></li>
-      </ol>
+      <p class="jnote">この画面で<em>抽選</em>を行います。番号をお手元でご確認ください。</p>
       <div class="cnt"><b id="cnt">0</b>名 参加中</div>
     </div>
   </div>
