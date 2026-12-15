@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR印刷用｜APIA 30th</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+body{background:#eee;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;color:#111}
+.bar{position:fixed;top:0;left:0;right:0;background:#111;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:5;font-size:13px}
+.bar button{background:#e60013;color:#fff;border:0;padding:9px 22px;font:inherit;font-weight:700;cursor:pointer}
+.page{width:210mm;min-height:297mm;margin:60px auto 20px;background:#fff;padding:18mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6mm;background:#e60013}
+.brand{font-size:11pt;letter-spacing:.4em;color:#a8842e;font-weight:700}
+h1{font-size:30pt;font-weight:900;margin:8mm 0 2mm;line-height:1.35}
+.ev{font-size:17pt;font-weight:700;margin-bottom:8mm}
+#qr{padding:6mm;border:2px solid #111;line-height:0}
+#qr img,#qr canvas{display:block}
+.step{margin-top:10mm;font-size:14pt;line-height:2}
+.step b{background:#111;color:#fff;border-radius:50%;display:inline-block;width:8mm;height:8mm;line-height:8mm;font-size:11pt;margin-right:3mm}
+.foot{margin-top:auto;font-size:10pt;color:#777}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">印刷する</button><span>A4・縦で印刷してください。</span></div>
+<div class="page">
+  <div class="brand">APIA 30th ANNIVERSARY</div>
+  <h1>番号札を<br>受け取る</h1>
+  <div class="ev" id="ev"></div>
+  <div id="qr"></div>
+  <div class="step"><div><b>1</b>スマホのカメラでQRコードを読み取る</div><div><b>2</b>表示された番号をそのままお持ちください</div><div><b>3</b>抽選結果は会場のスクリーンに表示されます</div></div>
+  <div class="foot">※番号の受付は、トークショーの開始前までです。</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="lottery.js"></script>
+<script>
+(async function(){
+  var e=qs('e');
+  new QRCode(document.getElementById('qr'),{text:pageUrl('ticket.html',e),width:520,height:520,correctLevel:QRCode.CorrectLevel.M});
+  var s=await api({action:'status',e:e},2); if(s.ok) document.getElementById('ev').textContent=s.name;
+})();
+</script></body></html>

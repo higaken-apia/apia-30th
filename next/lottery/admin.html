@@ -41,6 +41,7 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     <div class="row"><div><label>開催回</label><select id="sel"></select></div><button id="reload">一覧を更新</button></div>
     <details style="margin-top:14px"><summary style="cursor:pointer;color:#c9a24b;font-size:13px">＋ 新しい開催回を作る</summary>
       <div class="row"><div><label>ID（半角英数・ハイフン）例: 0122-1</label><input id="nid" placeholder="0122-1"></div><div><label>表示名 例: 1/22 第1回 トークショー</label><input id="nname"></div><div style="flex:0 0 110px"><label>景品数</label><input id="npz" type="number" min="1" max="20" value="5"></div><button class="gold" id="create">作成</button></div>
+      <div id="cmsg" style="margin-top:10px;font-size:14px;min-height:22px"></div>
     </details>
   </div>
 
@@ -67,6 +68,9 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
       <div class="links"><a id="ldisp" target="_blank">投影用画面を開く</a><a id="ltk" target="_blank">番号札ページ（テスト）</a></div>
       <div style="margin-top:12px"><div id="qr"></div></div>
       <div class="small" id="qrurl" style="word-break:break-all"></div>
+      <div class="row" style="margin-top:12px"><button id="cpurl">QR用のURLをコピー</button><button id="dlqr">QR画像（高解像度PNG）を保存</button><button class="gold" id="prqr">印刷用ページを開く</button></div>
+      <div id="qmsg" class="small" style="color:#7ee787"></div>
+      <div class="small">印刷用ページは、QRコードと案内文が1枚にまとまっています（A4でそのまま印刷できます）。</div>
     </div>
     <div class="box"><h2>練習・やり直し</h2>
       <button id="reset">この回の参加者と抽選結果をすべて消す</button>
@@ -117,10 +121,20 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
   $('pin').addEventListener('keydown',function(e){ if(e.key==='Enter') $('login').click() });
   $('sel').onchange=pick;
   $('reload').onclick=async function(){ var r=await A({op:'list'}); if(r.ok) fillList(r.events) };
+  function cm(t,ok){ var m=$('cmsg'); m.textContent=t; m.style.color=ok?'#7ee787':'#ff8a8a'; }
+  function toast(t){ var d=document.createElement('div'); d.textContent=t; d.style.cssText='position:fixed;left:50%;top:22px;transform:translateX(-50%);background:#e60013;color:#fff;padding:14px 26px;font-weight:700;font-size:15px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.6)'; document.body.appendChild(d); setTimeout(function(){d.remove()},3200); }
   $('create').onclick=async function(){
-    var r=await A({op:'create',e:$('nid').value.trim(),name:$('nname').value.trim(),prizes:$('npz').value});
-    if(!r.ok){ alert(r.error); return }
-    var l=await A({op:'list'}); cur=$('nid').value.trim(); fillList(l.events);
+    var id=$('nid').value.trim(), nm=$('nname').value.trim();
+    if(!id){ cm('IDを入力してください。',false); return }
+    if(!nm){ cm('表示名を入力してください。',false); return }
+    $('create').disabled=true; cm('作成中…',true);
+    var r=await A({op:'create',e:id,name:nm,prizes:$('npz').value});
+    $('create').disabled=false;
+    if(!r.ok){ cm('作成できませんでした：'+(r.error||''),false); return }
+    var l=await A({op:'list'}); cur=id; fillList(l.events);
+    cm('「'+nm+'」を作成しました。下の画面でこの開催回を操作できます。',true); toast('作成しました：'+nm);
+    $('nid').value=''; $('nname').value='';
+    setTimeout(function(){ var c=$('ctl'); if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth',block:'start'}); },300);
   };
   async function op(o,extra){ var p={op:o,e:cur}; for(var k in (extra||{})) p[k]=extra[k]; var r=await A(p); await refresh(); return r }
   $('open').onclick=function(){ op('open') };
@@ -145,6 +159,16 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     var r=await A({op:'prizes',e:cur,names:names,prizes:names?'':cur0});
     $('pzmsg').textContent=r.ok?'保存しました':('エラー：'+(r.error||'')); pzSet=''; await refresh();
   };
+  $('cpurl').onclick=async function(){
+    var u=pageUrl('ticket.html',cur);
+    try{ await navigator.clipboard.writeText(u); $('qmsg').textContent='コピーしました：'+u; }catch(e){ prompt('このURLをコピーしてください',u); }
+  };
+  $('dlqr').onclick=function(){
+    var h=document.createElement('div'); h.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(h);
+    new QRCode(h,{text:pageUrl('ticket.html',cur),width:1200,height:1200,correctLevel:QRCode.CorrectLevel.M});
+    setTimeout(function(){ var c=h.querySelector('canvas'); if(c){ var a2=document.createElement('a'); a2.href=c.toDataURL('image/png'); a2.download='qr-'+cur+'.png'; document.body.appendChild(a2); a2.click(); a2.remove(); $('qmsg').textContent='QR画像を保存しました（qr-'+cur+'.png）'; } h.remove(); },300);
+  };
+  $('prqr').onclick=function(){ window.open(pageUrl('print.html',cur),'_blank'); };
   $('del').onclick=async function(){
     if(!confirm('この開催回を削除します（参加者・抽選結果も消えます）。よろしいですか？')) return;
     var r=await A({op:'delete',e:cur}); if(!r.ok){ alert(r.error); return }
