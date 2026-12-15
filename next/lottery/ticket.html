@@ -30,6 +30,11 @@ body{background:#0a0a0a;color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans"
 (async function(){
   var e=qs('e'), $=function(i){return document.getElementById(i)};
   if(!e){ $('msg').innerHTML='<span class="err">QRコードをもう一度読み込んでください。</span>'; return; }
+  if(qs('preview')){
+    $('no').textContent='000'; $('msg').innerHTML='<span class="err" style="color:#c9a24b">プレビュー表示です。番号は発行されず、参加人数にも入りません。</span>';
+    var ps=await api({action:'status',e:e},1); if(ps.ok) $('ev').textContent=ps.name; else $('ev').textContent='';
+    return;
+  }
   var tk=localStorage.getItem('lot_t_'+e);
   if(!tk){ tk=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join(''); localStorage.setItem('lot_t_'+e,tk); }
   var my=localStorage.getItem('lot_n_'+e)||'';

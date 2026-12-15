@@ -63,7 +63,7 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
       <div class="small">好きな順番で、景品ごとの「抽選する」を押してください。当選者が現れないときは「不在 → 再抽選」で同じ景品を引き直します。無効にした番号は二度と当選しません。</div>
     </div>
     <div class="box"><h2>画面・QRコード</h2>
-      <div class="links"><a id="ldisp" target="_blank">投影用画面を開く</a><a id="ltk" target="_blank">番号札ページ（テスト）</a></div>
+      <div class="links"><a id="ldisp" target="_blank">投影用画面を開く</a><a id="ltk" target="_blank">番号札の見た目を確認（参加にはなりません）</a></div>
       <div style="margin-top:12px"><div id="qr"></div></div>
       <div class="small" id="qrurl" style="word-break:break-all"></div>
       <div class="row" style="margin-top:12px"><button id="cpurl">QR用のURLをコピー</button><button id="dlqr">QR画像（高解像度PNG）を保存</button><button class="gold" id="prqr">印刷用ページを開く</button></div>
@@ -100,7 +100,7 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     cur=$('sel').value; localStorage.setItem('lot_cur',cur);
     if(!cur){ $('ctl').classList.add('hide'); return }
     $('ctl').classList.remove('hide'); qrFor='';
-    $('ldisp').href=pageUrl('display.html',cur); $('ltk').href=pageUrl('ticket.html',cur);
+    $('ldisp').href=pageUrl('display.html',cur); $('ltk').href=pageUrl('ticket.html',cur)+'&preview=1';
     refresh();
   }
   async function refresh(){
