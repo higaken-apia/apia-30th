@@ -65,6 +65,8 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     <div class="box"><h2>練習・やり直し</h2>
       <button id="reset">この回の参加者と抽選結果をすべて消す</button>
       <div class="small">リハーサル後に実行してください。元に戻せません。</div>
+      <div style="margin-top:14px"><button id="del">この開催回そのものを削除する</button></div>
+      <div class="small">間違って作った開催回を一覧から消します。参加者・抽選結果も一緒に消えます。</div>
     </div>
   </div>
 </div>
@@ -128,6 +130,11 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     if(!confirm('この回の参加者と抽選結果をすべて消します。本当によろしいですか？')) return;
     if(!confirm('もう一度確認します。元に戻せません。実行しますか？')) return;
     var r=await op('reset'); say(r.ok?'リセットしました。':('エラー：'+(r.error||'')));
+  };
+  $('del').onclick=async function(){
+    if(!confirm('この開催回を削除します（参加者・抽選結果も消えます）。よろしいですか？')) return;
+    var r=await A({op:'delete',e:cur}); if(!r.ok){ alert(r.error); return }
+    cur=''; localStorage.removeItem('lot_cur'); var l=await A({op:'list'}); if(l.ok) fillList(l.events);
   };
   setInterval(refresh,3000);
   if(pin){ $('pin').value=pin; enter(); }
