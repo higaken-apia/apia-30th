@@ -52,18 +52,15 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
       <div class="small">抽選ボタンを押すと、受付は自動で締め切られます。</div>
     </div>
     <div class="box"><h2>景品の設定（賞の編集）</h2>
-      <label>1行に1つ入力（上から第1賞、第2賞…になります。行数が景品の数です）</label>
+      <label>1行に1つ入力（行数が景品の数です。抽選画面で好きな順番に抽選できます。「賞」は自動で付きます）</label>
       <textarea id="pznames" rows="5" style="width:100%;background:#050505;border:1px solid #444;color:#fff;padding:11px 12px;font:inherit;font-size:15px" placeholder="例）&#10;APIAオリジナルTシャツ&#10;ステルスフック詰め合わせ"></textarea>
       <div class="row" style="margin-top:10px"><button class="gold" id="pzsave">保存</button><span id="pzmsg" class="small" style="align-self:center"></span></div>
-      <div class="small">名前を入れなくても使えます（その場合は「第1賞」などだけ表示）。抽選済みの賞を減らす場合は、先に当選を取り消してください。</div>
+      <div class="small">名前を入れなくても使えます（その場合は「第1賞」などと表示）。景品名の末尾に「賞」を付けて表示します（例：Xband賞）。抽選済みの景品を減らす場合は、先に当選を無効にしてください。</div>
     </div>
-    <div class="box"><h2>抽選</h2>
-      <button class="gold big" id="draw">抽選する</button>
+    <div class="box"><h2>抽選（景品を選んで抽選）</h2>
       <div id="msg"></div>
-      <div class="row"><button class="gold" id="redraw" disabled>当選者が不在 → 同じ賞をもう一度抽選</button></div>
-      <div class="row" style="margin-top:8px"><button id="void">直近の当選を無効にするだけ（再抽選はしない）</button></div>
-      <div class="small">当選者がステージに現れないときは上のボタンを押すと、不在だった番号を無効にして同じ賞を引き直します。無効にした番号は二度と当選しません。当選者が現れたら、そのまま「抽選する」で次の賞へ進みます。</div>
-      <table style="margin-top:12px"><thead><tr><th>賞</th><th>当選番号</th></tr></thead><tbody id="wl"><tr><td colspan="2" style="color:#777">まだありません</td></tr></tbody></table>
+      <div id="plist"></div>
+      <div class="small">好きな順番で、景品ごとの「抽選する」を押してください。当選者が現れないときは「不在 → 再抽選」で同じ景品を引き直します。無効にした番号は二度と当選しません。</div>
     </div>
     <div class="box"><h2>画面・QRコード</h2>
       <div class="links"><a id="ldisp" target="_blank">投影用画面を開く</a><a id="ltk" target="_blank">番号札ページ（テスト）</a></div>
@@ -114,11 +111,18 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     var pn=s.prizeNames||[]; var key=cur+'|'+pn.join('|')+'|'+s.prizes;
     if(pzSet!==key && document.activeElement!==$('pznames')){ pzSet=key; $('pznames').value=pn.length?pn.join('\n'):''; $('pznames').placeholder=pn.length?'':'例）\nAPIAオリジナルTシャツ\nステルスフック詰め合わせ\n（空欄のまま保存すると、現在の景品数「'+s.prizes+'」のまま変わりません）'; }
     $('cnt').textContent=s.count; $('pz').textContent='当選 '+s.winners.length+' / 景品 '+s.prizes;
-    $('draw').disabled=(s.winners.length>=s.prizes)||s.count===0;
-    var nx=s.winners.length+1;
-    $('draw').textContent=(s.winners.length>=s.prizes)?'すべての賞を抽選済みです':('第'+nx+'賞'+(pn[nx-1]?'（'+pn[nx-1]+'）':'')+'を抽選する');
-    $('redraw').disabled=!s.winners.length;
-    $('wl').innerHTML=s.winners.length?s.winners.map(function(w){return '<tr><td>第'+w.prize+'賞'+(pn[w.prize-1]?'<br><span style="font-size:12px;color:#aaa">'+pn[w.prize-1]+'</span>':'')+'</td><td class="n">'+w.number+'</td></tr>'}).join(''):'<tr><td colspan="2" style="color:#777">まだありません</td></tr>';
+    var pl=function(p){return pn[p-1]?pn[p-1]+'賞':'第'+p+'賞'};
+    var H='';
+    for(var p=1;p<=s.prizes;p++){
+      var w=null; s.winners.forEach(function(x){ if(x.prize===p) w=x });
+      H+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #333;padding:12px;margin-top:8px;background:'+(w?'#161208':'#0b0b0b')+'">'
+       +'<div style="flex:1 1 180px;font-weight:700;font-size:16px;word-break:break-all">'+esc(pl(p))+'</div>'
+       +(w?'<div class="n" style="font-size:26px;font-weight:900;color:#c9a24b;min-width:70px">'+w.number+'</div>':'<div style="color:#777;min-width:70px">未抽選</div>')
+       +(w?'<button data-a="redraw" data-p="'+p+'" class="gold" style="flex:0 0 auto;padding:10px 14px">不在 → 再抽選</button><button data-a="void" data-p="'+p+'" style="flex:0 0 auto;padding:10px 14px">無効のみ</button>'
+          :'<button data-a="draw" data-p="'+p+'" class="gold" style="flex:0 0 auto;padding:10px 18px"'+(s.count===0?' disabled':'')+'>抽選する</button>')
+       +'</div>';
+    }
+    $('plist').innerHTML=H;
     if(qrFor!==cur){ qrFor=cur; var u=pageUrl('ticket.html',cur); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:220,height:220}); $('qrurl').textContent=u; }
   }
   $('login').onclick=function(){ pin=$('pin').value.trim(); $('gmsg').textContent='確認中…'; enter() };
@@ -143,24 +147,18 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
   async function op(o,extra){ var p={op:o,e:cur}; for(var k in (extra||{})) p[k]=extra[k]; var r=await A(p); await refresh(); return r }
   $('open').onclick=function(){ op('open') };
   $('close').onclick=function(){ op('close') };
-  $('draw').onclick=async function(){
-    $('draw').disabled=true; say('抽選中…');
-    var r=await op('draw');
-    say(r.ok?('第'+r.prize+'賞：'+r.number+' 番 が当選しました（投影画面に表示されます）'):('エラー：'+(r.error||'')));
-  };
-  $('redraw').onclick=async function(){
-    var last=cache&&cache.winners&&cache.winners.length?cache.winners[cache.winners.length-1]:null;
-    if(!last) return;
-    if(!confirm('第'+last.prize+'賞の '+last.number+' 番は不在として無効にし、同じ賞をもう一度抽選します。よろしいですか？')) return;
-    $('redraw').disabled=true; $('draw').disabled=true; say('再抽選中…');
-    var v=await op('void');
-    if(!v.ok){ say('エラー：'+(v.error||'')); return }
-    var r=await op('draw');
-    say(r.ok?('第'+r.prize+'賞：'+r.number+' 番 が当選しました（'+last.number+' 番は無効）'):('エラー：'+(r.error||'')+'（'+last.number+' 番は無効にしました）'));
-  };
-  $('void').onclick=async function(){
-    if(!confirm('直近の当選を無効にします。よろしいですか？')) return;
-    var r=await op('void'); say(r.ok?'無効にしました。「抽選する」で次の方を選べます。':('エラー：'+(r.error||'')));
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function plabel(p){ var pn=(cache&&cache.prizeNames)||[]; return pn[p-1]?pn[p-1]+'賞':'第'+p+'賞' }
+  $('plist').onclick=async function(ev){
+    var t=ev.target; if(!t||!t.getAttribute||!t.getAttribute('data-a')) return;
+    var a=t.getAttribute('data-a'), p=t.getAttribute('data-p'), lb=plabel(Number(p));
+    if(a==='redraw' && !confirm(lb+' の当選者は不在として無効にし、もう一度抽選します。よろしいですか？')) return;
+    if(a==='void' && !confirm(lb+' の当選を無効にします。よろしいですか？')) return;
+    var btns=$('plist').querySelectorAll('button'); for(var i=0;i<btns.length;i++) btns[i].disabled=true;
+    say('実行中…');
+    var r=a==='void'?await op('void',{prize:p}):await op('draw',{prize:p,redraw:a==='redraw'?'1':''});
+    if(a==='void') say(r.ok?'無効にしました。':('エラー：'+(r.error||'')));
+    else say(r.ok?(lb+'：'+r.number+' 番 が当選しました（投影画面に表示されます）'):('エラー：'+(r.error||'')));
   };
   $('reset').onclick=async function(){
     if(!confirm('この回の参加者と抽選結果をすべて消します。本当によろしいですか？')) return;

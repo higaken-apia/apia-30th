@@ -78,7 +78,7 @@ body.w main{align-items:center}
 <script>
 (function(){
   var e=qs('e'), $=function(i){return document.getElementById(i)};
-  var names=[], prev=null, busy=false, queue=[], last=null, qrDone=false, count=0, prizesTotal=0;
+  var names=[], shown=[], prev=null, busy=false, queue=[], last=null, qrDone=false, count=0, prizesTotal=0;
   function setJoin(on){ $('join').style.display=on?'flex':'none'; document.body.classList.toggle('w',on); }
 
   /* ---------- 効果音（Web Audio・素材ファイル不要） ---------- */
@@ -99,10 +99,12 @@ body.w main{align-items:center}
   addEventListener('keydown',function(ev){ if(ev.key==='m'||ev.key==='M') $('snd').click(); });
   setSnd();
   function pn(p){return names[p-1]?names[p-1]:''}
+  function pl(p){return names[p-1]?names[p-1]+'賞':'第'+p+'賞'}
+  function wk(w){return w.prize+':'+w.number}
   function pad(n){return ('000'+n).slice(-3)}
   function renderList(ws){
     var L=$('list'); if(!ws.length){L.innerHTML='<span class="empty">当選番号がここに並びます</span>';return}
-    L.innerHTML=ws.map(function(w){return '<div class="chip"><i>第'+w.prize+'賞</i><b>'+w.number+'</b>'+(pn(w.prize)?'<em>'+pn(w.prize)+'</em>':'')+'</div>'}).join('');
+    L.innerHTML=ws.map(function(w){return '<div class="chip"><i>'+pl(w.prize)+'</i><b>'+w.number+'</b></div>'}).join('');
   }
   function confetti(){
     var c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
@@ -114,18 +116,18 @@ body.w main{align-items:center}
   }
   function roll(w,done){
     busy=true; setJoin(false); var b=$('big'); b.style.display='block'; b.classList.remove('final');
-    $('pz').textContent='第'+w.prize+'賞　抽選中…'; $('sub').textContent=''; sRollStart();
+    $('pz').textContent=pl(w.prize)+'　抽選中…'; $('sub').textContent=''; sRollStart();
     var max=Math.max(count,10), t0=performance.now(), dur=4200, last=0;
     (function f(t){
       var el=t-t0, gap=60+Math.pow(el/dur,2)*420;
       if(el<dur){ if(t-last>gap){ last=t; $('num').textContent=pad(1+Math.floor(Math.random()*max)); sTick(); } requestAnimationFrame(f); }
-      else { $('num').textContent=w.number; sFan(); b.classList.add('final'); $('pz').textContent='第'+w.prize+'賞　当選'; $('sub').textContent=pn(w.prize)?pn(w.prize):'おめでとうございます！'; confetti(); setTimeout(function(){busy=false;done()},4500); }
+      else { $('num').textContent=w.number; sFan(); b.classList.add('final'); $('pz').textContent=pl(w.prize)+'　当選'; $('sub').textContent='おめでとうございます！'; confetti(); setTimeout(function(){busy=false;done()},4500); }
     })(t0);
   }
   function next(){
     if(busy)return;
     var w=queue.shift(); if(!w){ return; }
-    roll(w,function(){ renderList(last.winners.filter(function(x){return x.prize<=w.prize})); next(); });
+    roll(w,function(){ shown.push(w); renderList(shown.filter(function(x){return last.winners.some(function(y){return wk(y)===wk(x)})})); next(); });
   }
   function showJoin(s){
     if(busy||queue.length)return;
@@ -138,9 +140,18 @@ body.w main{align-items:center}
     $('evn').textContent=s.name; $('jtitle').textContent=s.name; $('cnt').textContent=s.count;
     var st=$('stat'); st.className='stat '+(s.status==='open'?'open':''); st.textContent=s.status==='open'?'受付中':(s.winners.length?'抽選中':'受付終了');
     var ws=s.winners;
-    if(prev===null){ prev=ws.length; renderList(ws); if(ws.length){ var l=ws[ws.length-1]; setJoin(false); var b=$('big'); b.style.display='block'; b.classList.add('final'); $('pz').textContent='第'+l.prize+'賞　当選'; $('num').textContent=l.number; $('sub').textContent='おめでとうございます！'; } return; }
-    if(ws.length>prev){ ws.slice(prev).forEach(function(w){queue.push(w)}); prev=ws.length; next(); }
-    else if(ws.length<prev){ prev=ws.length; queue=[]; renderList(ws); if(!busy){ if(ws.length){ var l2=ws[ws.length-1]; $('num').textContent=l2.number; $('pz').textContent='第'+l2.prize+'賞　当選'; } else showJoin(s); } }
+    var keys={}; ws.forEach(function(w){keys[wk(w)]=1});
+    if(prev===null){
+      prev=1; shown=ws.slice(); renderList(ws);
+      if(ws.length){ var l=ws[ws.length-1]; setJoin(false); var b=$('big'); b.style.display='block'; b.classList.add('final'); $('pz').textContent=pl(l.prize)+'　当選'; $('num').textContent=l.number; $('sub').textContent='おめでとうございます！'; }
+      return;
+    }
+    var known={}; shown.forEach(function(w){known[wk(w)]=1}); queue.forEach(function(w){known[wk(w)]=1});
+    var fresh=ws.filter(function(w){return !known[wk(w)]});
+    var removed=shown.filter(function(w){return !keys[wk(w)]});
+    if(removed.length){ shown=shown.filter(function(w){return keys[wk(w)]}); queue=queue.filter(function(w){return keys[wk(w)]}); renderList(shown);
+      if(!busy){ if(shown.length){ var l2=shown[shown.length-1]; $('num').textContent=l2.number; $('pz').textContent=pl(l2.prize)+'　当選'; } else if(!fresh.length) showJoin(s); } }
+    if(fresh.length){ fresh.forEach(function(w){queue.push(w)}); next(); }
     else if(!ws.length && s.status==='open'){ showJoin(s); }
   }
   if(!e){ $('evn').textContent='イベントIDがありません'; return; }
