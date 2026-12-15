@@ -8,23 +8,23 @@
 body{background:#0a0a0a;color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
 .top{font-size:11px;letter-spacing:.3em;color:#c9a24b;margin-top:6px}
 .ev{font-size:15px;font-weight:700;margin-top:10px;line-height:1.6}
-.card{margin:26px 0 18px;width:100%;max-width:380px;border:1px solid rgba(201,162,75,.6);background:linear-gradient(160deg,#1a1408,#0b0b0b);padding:30px 18px 26px;position:relative}
+.card{margin:18px 0 14px;width:100%;max-width:380px;border:1px solid rgba(201,162,75,.6);background:linear-gradient(160deg,#1a1408,#0b0b0b);padding:20px 18px 18px;position:relative}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#e60013}
 .lb{font-size:12px;letter-spacing:.3em;color:#c9a24b}
-.no{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(96px,32vw,150px);line-height:1;margin:10px 0 4px;color:#fff;letter-spacing:.04em}
+.no{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(80px,min(30vw,17vh),150px);line-height:1;margin:10px 0 4px;color:#fff;letter-spacing:.04em}
 .msg{font-size:14px;line-height:1.9;color:#cfcdc4;max-width:380px}
 .win{display:none;margin-top:18px;border:2px solid #e60013;background:rgba(230,0,19,.14);padding:18px 14px;width:100%;max-width:380px}
 .win b{display:block;font-size:22px;margin-bottom:6px}
 .win span{font-size:13px;color:#e6e4db;line-height:1.8}
 .card.won{border-color:#e60013;box-shadow:0 0 40px rgba(230,0,19,.35)}
 .err{color:#ff8a8a}
-.note{margin-top:auto;padding-top:28px;font-size:11px;color:#8a8880;line-height:1.8}
+.note{margin-top:4px;width:100%;max-width:380px;font-size:13px;color:#e6e4db;line-height:1.8;text-align:left;border:1px solid rgba(201,162,75,.45);padding:12px 14px;background:rgba(201,162,75,.07)}.note b{color:#c9a24b}.note .s{display:block;margin-top:6px;font-size:12px;color:#a9a79d}
 </style></head><body>
 <img src="../images/30th/logo-yoko.png" alt="APIA 30th Anniversary 1997-2027" style="height:54px;width:auto" onerror="this.style.display='none'"><div class="top">TALK SHOW ／ 抽選会</div>
 <div class="ev" id="ev">読み込み中…</div>
 <div class="card" id="card"><div class="lb">YOUR NUMBER</div><div class="no" id="no">---</div><div class="msg" id="msg">番号を取得しています…</div></div>
 <div class="win" id="win"><b>当選おめでとうございます！</b><span id="wt">スタッフにこの画面をお見せください。</span></div>
-<div class="note">この画面は閉じずに、そのままお持ちください。<br>抽選結果は会場のスクリーンに表示されます。<br>※同じスマホで開き直すと、同じ番号が表示されます。</div>
+<div class="note"><b>この画面は閉じずに、そのままお持ちください。</b><br>念のため、<b>この画面のスクリーンショットを保存</b>しておいてください。<br>抽選結果は会場のスクリーンに表示されます。<span class="s">※同じスマホで開き直すと、同じ番号が表示されます。</span></div>
 <script src="lottery.js"></script>
 <script>
 (async function(){
