@@ -1,7 +1,7 @@
 /* APIA 抽選システム 共通設定 */
 window.LOT = {
   // ★ Apps Script を「ウェブアプリ」としてデプロイして得たURLに書き換えてください
-  API: 'https://script.google.com/macros/s/AKfycbwDBAHLt5aT9cMjASwqv0ySAn1l2uLquZxE8zLmmT1zfHsLjPNYo6j2RVqH1VEFjtyr/exec'
+  API: 'https://script.google.com/macros/s/AKfycbxUqiarxLu3dao0pxLq009ul3U7lk6wGbPOU5k4FifjOIuonT8QGbK3gzXXIJhAo2Bf/exec'
 };
 
 /** APIを呼ぶ（混雑時は自動で再試行） */
