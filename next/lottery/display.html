@@ -6,48 +6,50 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:radial-gradient(ellipse at 50% 30%,#1c1409,#070707 70%);color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:2.4vh 3.5vw;border-bottom:1px solid rgba(201,162,75,.35)}
-.brand{font-size:1.5vh;letter-spacing:.4em;color:#c9a24b}
-.evn{font-size:3.2vh;font-weight:900}
-.stat{font-size:2vh;letter-spacing:.2em;padding:.6vh 1.4vw;border:1px solid #c9a24b;color:#c9a24b}
+body{background:radial-gradient(ellipse at 50% 30%,#1c1409,#070707 70%);color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:2.4vmin 3.5vw;border-bottom:1px solid rgba(201,162,75,.35)}
+.brand{font-size:1.5vmin;letter-spacing:.4em;color:#c9a24b}
+.evn{font-size:3.2vmin;font-weight:900}
+.stat{font-size:2vmin;letter-spacing:.2em;padding:.6vmin 1.4vw;border:1px solid #c9a24b;color:#c9a24b}
 .stat.open{background:#e60013;border-color:#e60013;color:#fff}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vh 3.5vw;gap:5vw}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vmin 3.5vw;gap:5vw}
 .join{display:flex;align-items:center;gap:4vw}
-#qr{background:#fff;padding:1.6vh;line-height:0}
-.jt h2{font-size:5vh;font-weight:900;line-height:1.4}
-.jt p{font-size:2.4vh;color:#cfcdc4;margin-top:1.4vh;line-height:1.8}
-.cnt{margin-top:3vh;font-family:"Oswald","Arial Narrow",sans-serif;font-size:3vh;color:#c9a24b;letter-spacing:.1em}
-.cnt b{font-size:9vh;color:#fff;margin-right:.6vw}
+#qr{background:#fff;padding:1.6vmin;line-height:0}
+.jt h2{font-size:5vmin;font-weight:900;line-height:1.4}
+.jt p{font-size:2.4vmin;color:#cfcdc4;margin-top:1.4vmin;line-height:1.8}
+.cnt{margin-top:3vmin;font-family:"Oswald","Arial Narrow",sans-serif;font-size:3vmin;color:#c9a24b;letter-spacing:.1em}
+.cnt b{font-size:9vmin;color:#fff;margin-right:.6vw}
 .big{text-align:center;display:none}
-.big .pz{font-size:4vh;letter-spacing:.3em;color:#c9a24b}
-.big .num{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;font-size:32vh;line-height:1.05;letter-spacing:.06em;color:#fff;text-shadow:0 0 60px rgba(230,0,19,.5)}
+.big .pz{font-size:4vmin;letter-spacing:.3em;color:#c9a24b}
+.big .num{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;font-size:32vmin;line-height:1.05;letter-spacing:.06em;color:#fff;text-shadow:0 0 60px rgba(230,0,19,.5)}
 .big.final .num{color:#fff;text-shadow:0 0 80px rgba(230,0,19,.9),0 0 20px rgba(201,162,75,.6)}
-.big .sub{font-size:3vh;color:#cfcdc4;margin-top:1vh;min-height:4vh}
+.big .sub{font-size:3vmin;color:#cfcdc4;margin-top:1vmin;min-height:4vmin}
 .big.final .sub{color:#fff}
-.list{display:flex;flex-wrap:wrap;gap:1.4vh 1.2vw;justify-content:center;padding:2vh 3.5vw 3.4vh;min-height:13vh;border-top:1px solid rgba(201,162,75,.35)}
-.chip{border:1px solid rgba(201,162,75,.7);padding:.8vh 1.4vw;display:flex;align-items:baseline;gap:.9vw;background:rgba(0,0,0,.35)}
-.chip i{font-style:normal;font-size:1.8vh;letter-spacing:.2em;color:#c9a24b}
-.chip b{font-family:"Oswald","Arial Narrow",sans-serif;font-size:5vh;letter-spacing:.06em}
-.chip em{font-style:normal;font-size:1.8vh;color:#cfcdc4;margin-left:.4vw}
-.empty{font-size:2.2vh;color:#8a8880;align-self:center}
+.list{display:flex;flex-wrap:wrap;gap:1.4vmin 1.2vw;justify-content:center;padding:2vmin 3.5vw 3.4vmin;min-height:13vmin;border-top:1px solid rgba(201,162,75,.35)}
+.chip{border:1px solid rgba(201,162,75,.7);padding:.8vmin 1.4vw;display:flex;align-items:baseline;gap:.9vw;background:rgba(0,0,0,.35)}
+.chip i{font-style:normal;font-size:1.8vmin;letter-spacing:.2em;color:#c9a24b}
+.chip b{font-family:"Oswald","Arial Narrow",sans-serif;font-size:5vmin;letter-spacing:.06em}
+.chip em{font-style:normal;font-size:1.8vmin;color:#cfcdc4;margin-left:.4vw}
+.empty{font-size:2.2vmin;color:#8a8880;align-self:center}
 .conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .hl{display:flex;align-items:center;gap:2.4vw}
-.logo{height:10vh;width:auto;display:block}
-.join{width:100%;flex-direction:column;align-items:flex-start;justify-content:center;gap:3.2vh}
-.jbadge{display:inline-block;letter-spacing:.3em;font-size:2.4vh;font-weight:700;color:#fff;background:#e60013;padding:.8vh 1.8vw}
-.jtitle{font-size:9.4vh;font-weight:900;line-height:1.28;letter-spacing:.01em;text-wrap:balance}
-.jlow{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:3vw;border-top:1px solid rgba(201,162,75,.35);padding-top:3vh}
-.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.6vh}
-.steps li{display:flex;align-items:center;gap:1.2vw;font-size:3.4vh;line-height:1.4}
-.steps li b{flex:0 0 auto;width:5.2vh;height:5.2vh;border-radius:50%;background:#c9a24b;color:#111;display:flex;align-items:center;justify-content:center;font-size:3vh}
+.logo{height:10vmin;width:auto;display:block}
+.join{width:100%;flex-direction:column;align-items:flex-start;justify-content:center;gap:3.2vmin}
+.jbadge{display:inline-block;letter-spacing:.3em;font-size:2.4vmin;font-weight:700;color:#fff;background:#e60013;padding:.8vmin 1.8vw}
+.jtitle{font-size:9.4vmin;font-weight:900;line-height:1.28;letter-spacing:.01em;text-wrap:balance}
+.jlow{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:3vw;border-top:1px solid rgba(201,162,75,.35);padding-top:3vmin}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.6vmin}
+.steps li{display:flex;align-items:center;gap:1.2vw;font-size:3.4vmin;line-height:1.4}
+.steps li b{flex:0 0 auto;width:5.2vmin;height:5.2vmin;border-radius:50%;background:#c9a24b;color:#111;display:flex;align-items:center;justify-content:center;font-size:3vmin}
 .steps em{font-style:normal;color:#f3dc9a;font-weight:900}
 .cnt{margin:0;white-space:nowrap}
-body.w .logo{height:21vh}
+body.w .logo{height:21vmin}
 body.w .evn{display:none}
-body.w header{padding-top:3vh;padding-bottom:3vh}
+body.w header{padding-top:3vmin;padding-bottom:3vmin}
 body.w main{align-items:center}
-@media (max-width:800px){.join{flex-direction:column}.jt h2{font-size:3.4vh}}
+@media (max-width:800px){.join{flex-direction:column}.jt h2{font-size:3.4vmin}}
+
+.list{flex:0 0 auto}main{min-height:0;flex:1 0 auto}header{flex:0 0 auto}
 </style></head><body>
 <header><div class="hl"><img class="logo" src="../images/30th/logo-yoko.png" alt="APIA 30th Anniversary 1997-2027" onerror="this.style.display='none'"><div><div class="brand">TALK SHOW ／ 抽選会</div><div class="evn" id="evn">　</div></div></div><div class="stat" id="stat">---</div></header>
 <main>
