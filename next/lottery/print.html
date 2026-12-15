@@ -11,6 +11,7 @@ body{background:#eee;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;color
 .bar button{background:#e60013;color:#fff;border:0;padding:9px 22px;font:inherit;font-weight:700;cursor:pointer}
 .page{width:210mm;min-height:297mm;margin:60px auto 20px;background:#fff;padding:18mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
 .page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6mm;background:#e60013}
+.lg30{height:26mm;width:auto;margin-bottom:5mm}
 .brand{font-size:11pt;letter-spacing:.4em;color:#a8842e;font-weight:700}
 h1{font-size:30pt;font-weight:900;margin:8mm 0 2mm;line-height:1.35}
 .ev{font-size:17pt;font-weight:700;margin-bottom:8mm}
@@ -23,7 +24,7 @@ h1{font-size:30pt;font-weight:900;margin:8mm 0 2mm;line-height:1.35}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">印刷する</button><span>A4・縦で印刷してください。</span></div>
 <div class="page">
-  <div class="brand">APIA 30th ANNIVERSARY</div>
+  <img class="lg30" src="../images/30th/logo-yoko.png" alt="APIA 30th Anniversary 1997-2027" onerror="this.style.display='none'"><div class="brand">TALK SHOW ／ 抽選会</div>
   <h1>番号札を<br>受け取る</h1>
   <div class="ev" id="ev"></div>
   <div id="qr"></div>

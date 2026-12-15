@@ -32,11 +32,37 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vh 3
 .chip em{font-style:normal;font-size:1.8vh;color:#cfcdc4;margin-left:.4vw}
 .empty{font-size:2.2vh;color:#8a8880;align-self:center}
 .conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hl{display:flex;align-items:center;gap:2.4vw}
+.logo{height:9vh;width:auto;display:block}
+.join{width:100%;justify-content:space-between;align-items:center;gap:3vw}
+.jmain{flex:1}
+.jbadge{display:inline-block;font-family:"Oswald","Arial Narrow",sans-serif;letter-spacing:.35em;font-size:2.2vh;color:#fff;background:#e60013;padding:.6vh 1.6vw}
+.join h2{font-size:7vh;font-weight:900;line-height:1.35;margin-top:2.4vh}
+.steps{list-style:none;padding:0;margin:3.4vh 0 0;display:flex;flex-direction:column;gap:1.8vh}
+.steps li{display:flex;align-items:center;gap:1.4vw;font-size:3.4vh;line-height:1.5}
+.steps li b{flex:0 0 auto;width:5.6vh;height:5.6vh;border-radius:50%;background:#c9a24b;color:#111;display:flex;align-items:center;justify-content:center;font-size:3.2vh}
+.steps em{font-style:normal;color:#f3dc9a;font-weight:900}
+.jqr{text-align:center;flex:0 0 auto}
+.jqr p{font-size:1.9vh;color:#cfcdc4;margin-top:1.2vh;line-height:1.7}
+.jqr #qr{padding:1.1vh;display:inline-block}
+.cnt{margin-top:3.6vh}
 @media (max-width:800px){.join{flex-direction:column}.jt h2{font-size:3.4vh}}
 </style></head><body>
-<header><div><div class="brand">APIA 30th ANNIVERSARY ／ TALK SHOW</div><div class="evn" id="evn">　</div></div><div class="stat" id="stat">---</div></header>
+<header><div class="hl"><img class="logo" src="../images/30th/logo-yoko.png" alt="APIA 30th Anniversary 1997-2027" onerror="this.style.display='none'"><div><div class="brand">TALK SHOW ／ 抽選会</div><div class="evn" id="evn">　</div></div></div><div class="stat" id="stat">---</div></header>
 <main>
-  <div class="join" id="join"><div id="qr"></div><div class="jt"><h2>スマホでQRコードを<br>読み込んでください</h2><p>表示された番号が、抽選の対象になります。<br>画面は閉じずにお持ちください。</p><div class="cnt"><b id="cnt">0</b>名 参加中</div></div></div>
+  <div class="join" id="join">
+    <div class="jmain">
+      <div class="jbadge">NOW ACCEPTING</div>
+      <h2>ご来場の皆さまの<br>抽選会、受付中です。</h2>
+      <ol class="steps">
+        <li><b>1</b><span>お配りした<em>用紙のQRコード</em>を、スマホで読み取る</span></li>
+        <li><b>2</b><span>表示された<em>番号</em>を、そのままお持ちください</span></li>
+        <li><b>3</b><span>この画面で<em>抽選</em>を行います。番号を見逃さずに！</span></li>
+      </ol>
+      <div class="cnt"><b id="cnt">0</b>名 参加中</div>
+    </div>
+    <div class="jqr"><div id="qr"></div><p>用紙がお手元にない方は<br>こちらのQRからどうぞ</p></div>
+  </div>
   <div class="big" id="big"><div class="pz" id="pz"></div><div class="num" id="num">---</div><div class="sub" id="sub"></div></div>
 </main>
 <div class="list" id="list"><span class="empty">当選番号がここに並びます</span></div>
@@ -86,7 +112,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vh 3
     last=s; names=s.prizeNames||[]; count=s.count; prizesTotal=s.prizes;
     $('evn').textContent=s.name; $('cnt').textContent=s.count;
     var st=$('stat'); st.className='stat '+(s.status==='open'?'open':''); st.textContent=s.status==='open'?'受付中':(s.winners.length?'抽選中':'受付終了');
-    if(!qrDone){ qrDone=true; var u=pageUrl('ticket.html',e); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:Math.round(innerHeight*.36),height:Math.round(innerHeight*.36),correctLevel:QRCode.CorrectLevel.M}); }
+    if(!qrDone){ qrDone=true; var u=pageUrl('ticket.html',e); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:Math.round(innerHeight*.22),height:Math.round(innerHeight*.22),correctLevel:QRCode.CorrectLevel.M}); }
     var ws=s.winners;
     if(prev===null){ prev=ws.length; renderList(ws); if(ws.length){ var l=ws[ws.length-1]; $('join').style.display='none'; var b=$('big'); b.style.display='block'; b.classList.add('final'); $('pz').textContent='第'+l.prize+'賞　当選'; $('num').textContent=l.number; $('sub').textContent='おめでとうございます！'; } return; }
     if(ws.length>prev){ ws.slice(prev).forEach(function(w){queue.push(w)}); prev=ws.length; next(); }
