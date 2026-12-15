@@ -50,6 +50,12 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
       <div class="row" style="margin-top:14px"><button class="red" id="open">受付を開始</button><button id="close">受付を締め切る</button></div>
       <div class="small">抽選ボタンを押すと、受付は自動で締め切られます。</div>
     </div>
+    <div class="box"><h2>景品の設定（賞の編集）</h2>
+      <label>1行に1つ入力（上から第1賞、第2賞…になります。行数が景品の数です）</label>
+      <textarea id="pznames" rows="5" style="width:100%;background:#050505;border:1px solid #444;color:#fff;padding:11px 12px;font:inherit;font-size:15px" placeholder="例）&#10;APIAオリジナルTシャツ&#10;ステルスフック詰め合わせ"></textarea>
+      <div class="row" style="margin-top:10px"><button class="gold" id="pzsave">保存</button><span id="pzmsg" class="small" style="align-self:center"></span></div>
+      <div class="small">名前を入れなくても使えます（その場合は「第1賞」などだけ表示）。抽選済みの賞を減らす場合は、先に当選を取り消してください。</div>
+    </div>
     <div class="box"><h2>抽選</h2>
       <button class="gold big" id="draw">抽選する</button>
       <div id="msg"></div>
@@ -74,7 +80,7 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
 <script src="lottery.js"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)}, pin=sessionStorage.getItem('lot_pin')||'', cur='', cache=null, qrFor='';
+  var pzSet='', $=function(i){return document.getElementById(i)}, pin=sessionStorage.getItem('lot_pin')||'', cur='', cache=null, qrFor='';
   function say(t){ $('msg').textContent=t||'' }
   function A(p){ p.action='admin'; p.pin=pin; return api(p,2) }
   async function enter(){
@@ -100,9 +106,11 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     var s=await api({action:'status',e:cur},1);
     if(!s.ok) return; cache=s;
     var b=$('badge'); b.className='badge '+(s.status==='open'?'open':''); b.textContent=s.status==='open'?'受付中':'受付終了';
+    var pn=s.prizeNames||[]; var key=cur+'|'+pn.join('|')+'|'+s.prizes;
+    if(pzSet!==key && document.activeElement!==$('pznames')){ pzSet=key; $('pznames').value=pn.length?pn.join('\n'):''; $('pznames').placeholder=pn.length?'':'例）\nAPIAオリジナルTシャツ\nステルスフック詰め合わせ\n（空欄のまま保存すると、現在の景品数「'+s.prizes+'」のまま変わりません）'; }
     $('cnt').textContent=s.count; $('pz').textContent='当選 '+s.winners.length+' / 景品 '+s.prizes;
     $('draw').disabled=(s.winners.length>=s.prizes)||s.count===0;
-    $('wl').innerHTML=s.winners.length?s.winners.map(function(w){return '<tr><td>第'+w.prize+'賞</td><td class="n">'+w.number+'</td></tr>'}).join(''):'<tr><td colspan="2" style="color:#777">まだありません</td></tr>';
+    $('wl').innerHTML=s.winners.length?s.winners.map(function(w){return '<tr><td>第'+w.prize+'賞'+(pn[w.prize-1]?'<br><span style="font-size:12px;color:#aaa">'+pn[w.prize-1]+'</span>':'')+'</td><td class="n">'+w.number+'</td></tr>'}).join(''):'<tr><td colspan="2" style="color:#777">まだありません</td></tr>';
     if(qrFor!==cur){ qrFor=cur; var u=pageUrl('ticket.html',cur); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:220,height:220}); $('qrurl').textContent=u; }
   }
   $('login').onclick=function(){ pin=$('pin').value.trim(); $('gmsg').textContent='確認中…'; enter() };
@@ -130,6 +138,12 @@ td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
     if(!confirm('この回の参加者と抽選結果をすべて消します。本当によろしいですか？')) return;
     if(!confirm('もう一度確認します。元に戻せません。実行しますか？')) return;
     var r=await op('reset'); say(r.ok?'リセットしました。':('エラー：'+(r.error||'')));
+  };
+  $('pzsave').onclick=async function(){
+    var names=$('pznames').value.split('\n').map(function(x){return x.trim()}).filter(Boolean).join('|');
+    var cur0=cache?cache.prizes:5;
+    var r=await A({op:'prizes',e:cur,names:names,prizes:names?'':cur0});
+    $('pzmsg').textContent=r.ok?'保存しました':('エラー：'+(r.error||'')); pzSet=''; await refresh();
   };
   $('del').onclick=async function(){
     if(!confirm('この開催回を削除します（参加者・抽選結果も消えます）。よろしいですか？')) return;

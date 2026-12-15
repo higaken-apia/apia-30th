@@ -44,7 +44,7 @@ body{background:#0a0a0a;color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans"
     if(s.ok){
       $('ev').textContent=s.name;
       var w=s.winners.filter(function(x){return x.number===my})[0];
-      if(w){ $('win').style.display='block'; $('card').classList.add('won'); $('wt').textContent='第'+w.prize+'賞に当選しました。スタッフにこの画面をお見せください。'; }
+      if(w){ $('win').style.display='block'; $('card').classList.add('won'); var pnm=(s.prizeNames||[])[w.prize-1]; $('wt').textContent='第'+w.prize+'賞'+(pnm?'（'+pnm+'）':'')+'に当選しました。スタッフにこの画面をお見せください。'; }
       else { $('win').style.display='none'; $('card').classList.remove('won'); }
     }
   }
