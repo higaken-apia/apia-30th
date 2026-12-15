@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>抽選結果｜APIA 30th</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,#1c1409,#070707 70%);color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:2.4vh 3.5vw;border-bottom:1px solid rgba(201,162,75,.35)}
+.brand{font-size:1.5vh;letter-spacing:.4em;color:#c9a24b}
+.evn{font-size:3.2vh;font-weight:900}
+.stat{font-size:2vh;letter-spacing:.2em;padding:.6vh 1.4vw;border:1px solid #c9a24b;color:#c9a24b}
+.stat.open{background:#e60013;border-color:#e60013;color:#fff}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:2vh 3.5vw;gap:5vw}
+.join{display:flex;align-items:center;gap:4vw}
+#qr{background:#fff;padding:1.6vh;line-height:0}
+.jt h2{font-size:5vh;font-weight:900;line-height:1.4}
+.jt p{font-size:2.4vh;color:#cfcdc4;margin-top:1.4vh;line-height:1.8}
+.cnt{margin-top:3vh;font-family:"Oswald","Arial Narrow",sans-serif;font-size:3vh;color:#c9a24b;letter-spacing:.1em}
+.cnt b{font-size:9vh;color:#fff;margin-right:.6vw}
+.big{text-align:center;display:none}
+.big .pz{font-size:4vh;letter-spacing:.3em;color:#c9a24b}
+.big .num{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;font-size:32vh;line-height:1.05;letter-spacing:.06em;color:#fff;text-shadow:0 0 60px rgba(230,0,19,.5)}
+.big.final .num{color:#fff;text-shadow:0 0 80px rgba(230,0,19,.9),0 0 20px rgba(201,162,75,.6)}
+.big .sub{font-size:3vh;color:#cfcdc4;margin-top:1vh;min-height:4vh}
+.big.final .sub{color:#fff}
+.list{display:flex;flex-wrap:wrap;gap:1.4vh 1.2vw;justify-content:center;padding:2vh 3.5vw 3.4vh;min-height:13vh;border-top:1px solid rgba(201,162,75,.35)}
+.chip{border:1px solid rgba(201,162,75,.7);padding:.8vh 1.4vw;display:flex;align-items:baseline;gap:.9vw;background:rgba(0,0,0,.35)}
+.chip i{font-style:normal;font-size:1.8vh;letter-spacing:.2em;color:#c9a24b}
+.chip b{font-family:"Oswald","Arial Narrow",sans-serif;font-size:5vh;letter-spacing:.06em}
+.empty{font-size:2.2vh;color:#8a8880;align-self:center}
+.conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:800px){.join{flex-direction:column}.jt h2{font-size:3.4vh}}
+</style></head><body>
+<header><div><div class="brand">APIA 30th ANNIVERSARY ／ TALK SHOW</div><div class="evn" id="evn">　</div></div><div class="stat" id="stat">---</div></header>
+<main>
+  <div class="join" id="join"><div id="qr"></div><div class="jt"><h2>スマホでQRコードを<br>読み込んでください</h2><p>表示された番号が、抽選の対象になります。<br>画面は閉じずにお持ちください。</p><div class="cnt"><b id="cnt">0</b>名 参加中</div></div></div>
+  <div class="big" id="big"><div class="pz" id="pz"></div><div class="num" id="num">---</div><div class="sub" id="sub"></div></div>
+</main>
+<div class="list" id="list"><span class="empty">当選番号がここに並びます</span></div>
+<canvas class="conf" id="conf"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="lottery.js"></script>
+<script>
+(function(){
+  var e=qs('e'), $=function(i){return document.getElementById(i)};
+  var prev=null, busy=false, queue=[], last=null, qrDone=false, count=0, prizesTotal=0;
+  function pad(n){return ('000'+n).slice(-3)}
+  function renderList(ws){
+    var L=$('list'); if(!ws.length){L.innerHTML='<span class="empty">当選番号がここに並びます</span>';return}
+    L.innerHTML=ws.map(function(w){return '<div class="chip"><i>第'+w.prize+'賞</i><b>'+w.number+'</b></div>'}).join('');
+  }
+  function confetti(){
+    var c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+    var P=[],cols=['#e60013','#c9a24b','#ffffff','#f3dc9a'];
+    for(var i=0;i<160;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,vy:3+Math.random()*5,vx:-2+Math.random()*4,s:5+Math.random()*8,c:cols[i%4],r:Math.random()*6});
+    var t0=performance.now();
+    (function f(t){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+      if(t-t0<4500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0);
+  }
+  function roll(w,done){
+    busy=true; $('join').style.display='none'; var b=$('big'); b.style.display='block'; b.classList.remove('final');
+    $('pz').textContent='第'+w.prize+'賞　抽選中…'; $('sub').textContent='';
+    var max=Math.max(count,10), t0=performance.now(), dur=4200, last=0;
+    (function f(t){
+      var el=t-t0, gap=60+Math.pow(el/dur,2)*420;
+      if(el<dur){ if(t-last>gap){ last=t; $('num').textContent=pad(1+Math.floor(Math.random()*max)); } requestAnimationFrame(f); }
+      else { $('num').textContent=w.number; b.classList.add('final'); $('pz').textContent='第'+w.prize+'賞　当選'; $('sub').textContent='おめでとうございます！'; confetti(); setTimeout(function(){busy=false;done()},4500); }
+    })(t0);
+  }
+  function next(){
+    if(busy)return;
+    var w=queue.shift(); if(!w){ return; }
+    roll(w,function(){ renderList(last.winners.filter(function(x){return x.prize<=w.prize})); next(); });
+  }
+  function showJoin(s){
+    if(busy||queue.length)return;
+    $('big').style.display='none'; $('join').style.display='flex';
+  }
+  async function tick(){
+    var s=await api({action:'status',e:e},1);
+    if(!s.ok){ return; }
+    last=s; count=s.count; prizesTotal=s.prizes;
+    $('evn').textContent=s.name; $('cnt').textContent=s.count;
+    var st=$('stat'); st.className='stat '+(s.status==='open'?'open':''); st.textContent=s.status==='open'?'受付中':(s.winners.length?'抽選中':'受付終了');
+    if(!qrDone){ qrDone=true; var u=pageUrl('ticket.html',e); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:Math.round(innerHeight*.36),height:Math.round(innerHeight*.36),correctLevel:QRCode.CorrectLevel.M}); }
+    var ws=s.winners;
+    if(prev===null){ prev=ws.length; renderList(ws); if(ws.length){ var l=ws[ws.length-1]; $('join').style.display='none'; var b=$('big'); b.style.display='block'; b.classList.add('final'); $('pz').textContent='第'+l.prize+'賞　当選'; $('num').textContent=l.number; $('sub').textContent='おめでとうございます！'; } return; }
+    if(ws.length>prev){ ws.slice(prev).forEach(function(w){queue.push(w)}); prev=ws.length; next(); }
+    else if(ws.length<prev){ prev=ws.length; queue=[]; renderList(ws); if(!busy){ if(ws.length){ var l2=ws[ws.length-1]; $('num').textContent=l2.number; $('pz').textContent='第'+l2.prize+'賞　当選'; } else showJoin(s); } }
+    else if(!ws.length && s.status==='open'){ showJoin(s); }
+  }
+  if(!e){ $('evn').textContent='イベントIDがありません'; return; }
+  tick(); setInterval(tick,2000);
+})();
+</script></body></html>

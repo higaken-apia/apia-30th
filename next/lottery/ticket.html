@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>番号札｜APIA 30th</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0a0a;color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.top{font-size:11px;letter-spacing:.3em;color:#c9a24b;margin-top:6px}
+.ev{font-size:15px;font-weight:700;margin-top:10px;line-height:1.6}
+.card{margin:26px 0 18px;width:100%;max-width:380px;border:1px solid rgba(201,162,75,.6);background:linear-gradient(160deg,#1a1408,#0b0b0b);padding:30px 18px 26px;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#e60013}
+.lb{font-size:12px;letter-spacing:.3em;color:#c9a24b}
+.no{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(96px,32vw,150px);line-height:1;margin:10px 0 4px;color:#fff;letter-spacing:.04em}
+.msg{font-size:14px;line-height:1.9;color:#cfcdc4;max-width:380px}
+.win{display:none;margin-top:18px;border:2px solid #e60013;background:rgba(230,0,19,.14);padding:18px 14px;width:100%;max-width:380px}
+.win b{display:block;font-size:22px;margin-bottom:6px}
+.win span{font-size:13px;color:#e6e4db;line-height:1.8}
+.card.won{border-color:#e60013;box-shadow:0 0 40px rgba(230,0,19,.35)}
+.err{color:#ff8a8a}
+.note{margin-top:auto;padding-top:28px;font-size:11px;color:#8a8880;line-height:1.8}
+</style></head><body>
+<div class="top">APIA 30th ANNIVERSARY</div>
+<div class="ev" id="ev">読み込み中…</div>
+<div class="card" id="card"><div class="lb">YOUR NUMBER</div><div class="no" id="no">---</div><div class="msg" id="msg">番号を取得しています…</div></div>
+<div class="win" id="win"><b>当選おめでとうございます！</b><span id="wt">スタッフにこの画面をお見せください。</span></div>
+<div class="note">この画面は閉じずに、そのままお持ちください。<br>抽選結果は会場のスクリーンに表示されます。<br>※同じスマホで開き直すと、同じ番号が表示されます。</div>
+<script src="lottery.js"></script>
+<script>
+(async function(){
+  var e=qs('e'), $=function(i){return document.getElementById(i)};
+  if(!e){ $('msg').innerHTML='<span class="err">QRコードをもう一度読み込んでください。</span>'; return; }
+  var tk=localStorage.getItem('lot_t_'+e);
+  if(!tk){ tk=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join(''); localStorage.setItem('lot_t_'+e,tk); }
+  var my=localStorage.getItem('lot_n_'+e)||'';
+  var r=await api({action:'join',e:e,t:tk},5);
+  if(r.ok){ my=r.number; localStorage.setItem('lot_n_'+e,my); $('ev').textContent=r.name; $('no').textContent=my; $('msg').textContent='この番号が抽選の対象になります。'; }
+  else if(r.error==='closed'){ $('ev').textContent=r.name||''; $('no').textContent='—'; $('msg').innerHTML='<span class="err">受付は終了しました。</span>'; }
+  else if(my){ $('no').textContent=my; $('msg').textContent='この番号が抽選の対象になります。'; }
+  else { $('no').textContent='!'; $('msg').innerHTML='<span class="err">混み合っています。画面を更新してもう一度お試しください。</span>'; return; }
+  if(!my) return;
+  async function poll(){
+    var s=await api({action:'status',e:e},1);
+    if(s.ok){
+      $('ev').textContent=s.name;
+      var w=s.winners.filter(function(x){return x.number===my})[0];
+      if(w){ $('win').style.display='block'; $('card').classList.add('won'); $('wt').textContent='第'+w.prize+'賞に当選しました。スタッフにこの画面をお見せください。'; }
+      else { $('win').style.display='none'; $('card').classList.remove('won'); }
+    }
+  }
+  poll(); setInterval(poll,8000+Math.random()*2000);
+})();
+</script></body></html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>抽選 管理（司会者用）｜APIA 30th</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0a0a;color:#f3f1ea;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;padding:20px;max-width:980px;margin:0 auto;line-height:1.7}
+h1{font-size:18px;letter-spacing:.12em;margin-bottom:4px}
+.sub{font-size:12px;color:#8a8880;margin-bottom:18px}
+.box{border:1px solid rgba(201,162,75,.45);background:#101010;padding:18px;margin-bottom:16px}
+.box h2{font-size:12px;letter-spacing:.3em;color:#c9a24b;margin-bottom:12px;font-weight:500}
+input,select{background:#050505;border:1px solid #444;color:#fff;padding:11px 12px;font:inherit;font-size:15px;width:100%}
+label{display:block;font-size:12px;color:#aaa;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 160px}
+button{background:#1a1a1a;color:#fff;border:1px solid #666;padding:13px 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;flex:0 0 auto}
+button.red{background:#e60013;border-color:#e60013}
+button.gold{background:#c9a24b;border-color:#c9a24b;color:#111}
+button:disabled{opacity:.35;cursor:not-allowed}
+.big{font-size:20px;padding:20px 30px;width:100%}
+.st{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px}
+.badge{padding:3px 12px;border:1px solid #c9a24b;color:#c9a24b;font-size:13px;letter-spacing:.15em}
+.badge.open{background:#e60013;border-color:#e60013;color:#fff}
+.cnt b{font-size:34px;color:#fff;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid #333;padding:9px 6px;text-align:left}
+td.n{font-size:28px;font-weight:700;letter-spacing:.06em}
+#msg{min-height:24px;font-size:14px;color:#f3dc9a;margin:8px 0}
+.links a{color:#c9a24b;margin-right:16px;font-size:13px}
+#qr{background:#fff;display:inline-block;padding:10px;line-height:0}
+.small{font-size:11.5px;color:#8a8880;margin-top:8px}
+.hide{display:none}
+</style></head><body>
+<h1>抽選 管理画面（司会者用）</h1><div class="sub">このページはPINが必要です。投影用の画面は別ウィンドウで開き、会場スクリーン側へ移動してください。</div>
+
+<div class="box" id="gate"><h2>PIN</h2><div class="row"><div><input id="pin" type="password" inputmode="numeric" placeholder="管理用PIN"></div><button class="gold" id="login">入る</button></div><div id="gmsg" class="small"></div></div>
+
+<div id="app" class="hide">
+  <div class="box"><h2>トークショーを選ぶ</h2>
+    <div class="row"><div><label>開催回</label><select id="sel"></select></div><button id="reload">一覧を更新</button></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:#c9a24b;font-size:13px">＋ 新しい開催回を作る</summary>
+      <div class="row"><div><label>ID（半角英数・ハイフン）例: 0122-1</label><input id="nid" placeholder="0122-1"></div><div><label>表示名 例: 1/22 第1回 トークショー</label><input id="nname"></div><div style="flex:0 0 110px"><label>景品数</label><input id="npz" type="number" min="1" max="20" value="5"></div><button class="gold" id="create">作成</button></div>
+    </details>
+  </div>
+
+  <div id="ctl" class="hide">
+    <div class="box"><h2>状況</h2>
+      <div class="st"><span class="badge" id="badge">---</span><span class="cnt"><b id="cnt">0</b>名 参加</span><span id="pz">景品 0 / 0</span></div>
+      <div class="row" style="margin-top:14px"><button class="red" id="open">受付を開始</button><button id="close">受付を締め切る</button></div>
+      <div class="small">抽選ボタンを押すと、受付は自動で締め切られます。</div>
+    </div>
+    <div class="box"><h2>抽選</h2>
+      <button class="gold big" id="draw">抽選する</button>
+      <div id="msg"></div>
+      <div class="row"><button id="void">直近の当選を無効にする（欠席など）</button></div>
+      <div class="small">無効にした番号は再抽選の対象に含まれません。無効後に「抽選する」で次の1名を選びます。</div>
+      <table style="margin-top:12px"><thead><tr><th>賞</th><th>当選番号</th></tr></thead><tbody id="wl"><tr><td colspan="2" style="color:#777">まだありません</td></tr></tbody></table>
+    </div>
+    <div class="box"><h2>画面・QRコード</h2>
+      <div class="links"><a id="ldisp" target="_blank">投影用画面を開く</a><a id="ltk" target="_blank">番号札ページ（テスト）</a></div>
+      <div style="margin-top:12px"><div id="qr"></div></div>
+      <div class="small" id="qrurl" style="word-break:break-all"></div>
+    </div>
+    <div class="box"><h2>練習・やり直し</h2>
+      <button id="reset">この回の参加者と抽選結果をすべて消す</button>
+      <div class="small">リハーサル後に実行してください。元に戻せません。</div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="lottery.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, pin=sessionStorage.getItem('lot_pin')||'', cur='', cache=null, qrFor='';
+  function say(t){ $('msg').textContent=t||'' }
+  function A(p){ p.action='admin'; p.pin=pin; return api(p,2) }
+  async function enter(){
+    var r=await A({op:'list'});
+    if(r.ok){ sessionStorage.setItem('lot_pin',pin); $('gate').classList.add('hide'); $('app').classList.remove('hide'); fillList(r.events); }
+    else { $('gmsg').textContent=r.error==='network'?'通信できません。もう一度お試しください。':(r.error||'エラー'); }
+  }
+  function fillList(ev){
+    var s=$('sel'), keep=cur||localStorage.getItem('lot_cur')||'';
+    s.innerHTML='<option value="">選択してください</option>'+ev.map(function(x){return '<option value="'+x.id+'">'+x.name+'（'+x.id+'）'+(x.status==='open'?' ／受付中':'')+'</option>'}).join('');
+    if(keep&&ev.some(function(x){return x.id===keep})) s.value=keep;
+    pick();
+  }
+  function pick(){
+    cur=$('sel').value; localStorage.setItem('lot_cur',cur);
+    if(!cur){ $('ctl').classList.add('hide'); return }
+    $('ctl').classList.remove('hide'); qrFor='';
+    $('ldisp').href=pageUrl('display.html',cur); $('ltk').href=pageUrl('ticket.html',cur);
+    refresh();
+  }
+  async function refresh(){
+    if(!cur) return;
+    var s=await api({action:'status',e:cur},1);
+    if(!s.ok) return; cache=s;
+    var b=$('badge'); b.className='badge '+(s.status==='open'?'open':''); b.textContent=s.status==='open'?'受付中':'受付終了';
+    $('cnt').textContent=s.count; $('pz').textContent='当選 '+s.winners.length+' / 景品 '+s.prizes;
+    $('draw').disabled=(s.winners.length>=s.prizes)||s.count===0;
+    $('wl').innerHTML=s.winners.length?s.winners.map(function(w){return '<tr><td>第'+w.prize+'賞</td><td class="n">'+w.number+'</td></tr>'}).join(''):'<tr><td colspan="2" style="color:#777">まだありません</td></tr>';
+    if(qrFor!==cur){ qrFor=cur; var u=pageUrl('ticket.html',cur); $('qr').innerHTML=''; new QRCode($('qr'),{text:u,width:220,height:220}); $('qrurl').textContent=u; }
+  }
+  $('login').onclick=function(){ pin=$('pin').value.trim(); $('gmsg').textContent='確認中…'; enter() };
+  $('pin').addEventListener('keydown',function(e){ if(e.key==='Enter') $('login').click() });
+  $('sel').onchange=pick;
+  $('reload').onclick=async function(){ var r=await A({op:'list'}); if(r.ok) fillList(r.events) };
+  $('create').onclick=async function(){
+    var r=await A({op:'create',e:$('nid').value.trim(),name:$('nname').value.trim(),prizes:$('npz').value});
+    if(!r.ok){ alert(r.error); return }
+    var l=await A({op:'list'}); cur=$('nid').value.trim(); fillList(l.events);
+  };
+  async function op(o,extra){ var p={op:o,e:cur}; for(var k in (extra||{})) p[k]=extra[k]; var r=await A(p); await refresh(); return r }
+  $('open').onclick=function(){ op('open') };
+  $('close').onclick=function(){ op('close') };
+  $('draw').onclick=async function(){
+    $('draw').disabled=true; say('抽選中…');
+    var r=await op('draw');
+    say(r.ok?('第'+r.prize+'賞：'+r.number+' 番 が当選しました（投影画面に表示されます）'):('エラー：'+(r.error||'')));
+  };
+  $('void').onclick=async function(){
+    if(!confirm('直近の当選を無効にします。よろしいですか？')) return;
+    var r=await op('void'); say(r.ok?'無効にしました。「抽選する」で次の方を選べます。':('エラー：'+(r.error||'')));
+  };
+  $('reset').onclick=async function(){
+    if(!confirm('この回の参加者と抽選結果をすべて消します。本当によろしいですか？')) return;
+    if(!confirm('もう一度確認します。元に戻せません。実行しますか？')) return;
+    var r=await op('reset'); say(r.ok?'リセットしました。':('エラー：'+(r.error||'')));
+  };
+  setInterval(refresh,3000);
+  if(pin){ $('pin').value=pin; enter(); }
+})();
+</script></body></html>
