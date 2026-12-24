@@ -936,9 +936,9 @@ section:not(.fxs):not(.nbg):not(.scan):not(.future):nth-of-type(odd){background-
       <div class="hash" id="hash">#アピアの思い出</div>
       <button class="cpy" id="cpy" type="button">COPY</button>
       <ol class="steps">
-        <li><b>01</b><span class="ph">思い出の写真や動画、</span><span class="ph">ひとことを用意する</span></li>
-        <li><b>02</b><span class="ph">ハッシュタグ</span><span class="ph">「#アピアの思い出」を</span><span class="ph">付ける</span></li>
-        <li><b>03</b><span class="ph">XまたはInstagramに</span><span class="ph">投稿する</span></li>
+        <li><b>01</b><span class="tx">思い出の写真や動画、ひとことを用意する</span></li>
+        <li><b>02</b><span class="tx">ハッシュタグ「#アピアの思い出」を付ける</span></li>
+        <li><b>03</b><span class="tx">XまたはInstagramに投稿する</span></li>
       </ol>
       <div class="cta-row">
         <a class="btn" href="https://twitter.com/intent/tweet?hashtags=%E3%82%A2%E3%83%94%E3%82%A2%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA" target="_blank" rel="noopener">Xで投稿する</a>
@@ -1607,6 +1607,15 @@ nav.top .snsH a{width:30px;height:30px}
 <style id="v62-css">.l30{width:min(210px,43%)!important}#fs27 .l30{width:min(196px,42%)!important}</style>
 <style id="v63-css">.l30{width:min(147px,30%)!important}#fs27 .l30{width:min(137px,29%)!important}.bgimg.fj{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
 @media(max-width:860px){.bgimg.fj{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 74%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 74%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}}</style>
-<style id="v65-css">.j{display:inline-block}p,li,dd,small{text-wrap:wrap!important}*:has(>wbr){word-break:keep-all}.s3-vh .lead,.lead.nph,.fdnote,.fdnote+p,.imgnote{text-align:left;text-justify:inter-character}.steps li{white-space:nowrap;font-size:clamp(11px,3.4vw,15px)!important}.steps li b{display:inline-block!important;margin:0 12px 0 0!important;vertical-align:baseline;font-size:clamp(20px,6vw,28px)!important;flex:none}@media(max-width:700px){.hashbox .note{text-align:left!important}.hashbox .note .nl{display:block;white-space:nowrap;font-size:clamp(9.5px,3.2vw,12px)}}p:not(.f1):not(.f2):not(.pr),dd{letter-spacing:.04em!important}p,p *,li,li *,dd,dd *,small{word-break:normal!important;line-break:strict;overflow-wrap:break-word}.hyn li,.hyn li *{word-break:keep-all!important}*:has(>wbr){overflow-wrap:anywhere!important}.venuebuy,.venuebuy *{word-break:normal!important}@media(max-width:700px){.venuebuy{padding:18px 18px;gap:10px}.venuebuy b{flex:1 1 100%;font-size:17px;letter-spacing:.06em}.venuebuy span{flex:1 1 100%}}.fxgrid{display:none!important}</style>
+<style id="v65-css">.j{display:inline-block}p,li,dd,small{text-wrap:wrap!important}*:has(>wbr){word-break:keep-all}.s3-vh .lead,.lead.nph,.fdnote,.fdnote+p,.imgnote{text-align:left;text-justify:inter-character}.steps li{white-space:nowrap;font-size:clamp(11px,3.4vw,15px)!important}.steps li b{display:inline-block!important;margin:0 12px 0 0!important;vertical-align:baseline;font-size:clamp(20px,6vw,28px)!important;flex:none}@media(max-width:700px){.hashbox .note{text-align:left!important}.hashbox .note .nl{display:block;white-space:nowrap;font-size:clamp(9.5px,3.2vw,12px)}}p:not(.f1):not(.f2):not(.pr),dd{letter-spacing:.04em!important}p,p *,li,li *,dd,dd *,small{word-break:normal!important;line-break:strict;overflow-wrap:break-word}.hyn li,.hyn li *{word-break:keep-all!important}*:has(>wbr){overflow-wrap:anywhere!important}.venuebuy,.venuebuy *{word-break:normal!important}@media(max-width:700px){.venuebuy{padding:18px 18px;gap:10px}.venuebuy b{flex:1 1 100%;font-size:17px;letter-spacing:.06em}.venuebuy span{flex:1 1 100%}}.fxgrid{display:none!important}.hashbox .steps{counter-reset:none;gap:28px;margin:38px 0 34px;align-items:stretch}
+.hashbox .steps li{position:relative;white-space:normal!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:14px;padding:26px 28px 28px!important;font-size:16px!important;line-height:1.75;background:linear-gradient(180deg,#101010,#0a0a0a);border:1px solid rgba(201,162,75,.35)!important;text-align:left}
+.hashbox .steps li b{display:block!important;margin:0!important;font-size:40px!important;line-height:1;color:var(--gold-hi)!important;padding-bottom:12px;border-bottom:2px solid var(--red);width:100%}
+.hashbox .steps li .tx{display:block;white-space:normal!important;text-wrap:balance;font-weight:500}
+@media(min-width:861px){.hashbox .steps li:not(:last-child)::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px;width:20px;text-align:center}}
+@media(max-width:860px){.hashbox .steps{gap:12px;margin:26px 0 26px}.hashbox .steps li{flex-direction:row!important;align-items:center;gap:16px;padding:16px 18px!important;font-size:15px!important}.hashbox .steps li b{width:auto;font-size:30px!important;padding:0 16px 0 0;border-bottom:0;border-right:2px solid var(--red);flex:none}}
+.hashbox .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hashbox .cta-row .btn{flex:0 1 240px;min-width:0;text-align:center;justify-content:center}
+@media(max-width:700px){.hashbox .cta-row .btn{flex:1 1 100%}}
+.hashbox .note{margin-top:20px}</style>
 </body>
 </html>
