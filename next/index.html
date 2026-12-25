@@ -831,9 +831,9 @@ section:not(.fxs):not(.nbg):not(.scan):not(.future):nth-of-type(odd){background-
       <p class="rv"><span class="sl2">自分たちが<wbr>欲しい<wbr>ものを<wbr>つくる。</span><span class="sl2">自分たちが<wbr>信じる<wbr>ものを、<wbr>現場で<wbr>試す。</span><span class="sl2 nw">そして、<wbr>そこで<wbr>出会った<wbr>手応えや<wbr>違和感を、<wbr>次の<wbr>もの<wbr>づくりへと<wbr>つなげていく。</span></p>
       <div class="more" id="proMore" hidden>
       <p class="rv"><span class="sl2">最初から<wbr>大きな<wbr>理想が<wbr>あったわけではない。</span><span class="sl2"><span class="ib">目の前の<wbr>フィールドに<wbr>夢中に<wbr>なり、</span><span class="ib">もっと<wbr>大きな<wbr>魚を<wbr>釣る<wbr>ために、</span><span class="ib">より<wbr>良い<wbr>道具を<wbr>つくりたいと<wbr>願う。</span></span><span class="sl2">そんな<wbr>小さな<wbr>衝動が、<wbr>すべての<wbr>始まりだった。</span></p>
-      <p class="rv"><span class="sl2">思えば、<wbr>もの<wbr>づくりは<wbr>思い通りに<wbr>ならない<wbr>ことの<wbr>連続だった。</span><span class="sl2">思い描いた<wbr>形に<wbr>ならない<wbr>こともある。</span><span class="sl2">自分たちの<wbr>未熟さを<wbr>思い<wbr>知らされる<wbr>こともある。</span><span class="sl2">それでも、<wbr>フィールドに<wbr>立てば、<wbr>また<wbr>新しい<wbr>発見が<wbr>ある。</span><span class="sl2">釣り<wbr>人たちとの<wbr>出会いが<wbr>あり、<wbr>思いも<wbr>よらない<wbr>可能性に<wbr>気づかされる。</span><span class="sl2">そうして<wbr>一本の<wbr>ロッドから<wbr>始まった<wbr>もの<wbr>づくりは、<wbr>少し<wbr>ずつ<wbr>広がっていった。</span></p>
+      <p class="rv"><span class="sl2">思えば、<wbr>もの<wbr>づくりは<wbr>思い通りに<wbr>ならない<wbr>ことの<wbr>連続だった。</span><span class="sl2">思い描いた<wbr>形に<wbr>ならない<wbr>こともある。</span><span class="sl2 fit">自分たちの未熟さを思い知らされることもある。</span><span class="sl2">それでも、<wbr>フィールドに<wbr>立てば、<wbr>また<wbr>新しい<wbr>発見が<wbr>ある。</span><span class="sl2">釣り<wbr>人たちとの<wbr>出会いが<wbr>あり、<br class="sp">思いも<wbr>よらない<wbr>可能性に<wbr>気づかされる。</span><span class="sl2">そうして<wbr>一本の<wbr>ロッドから<br class="sp">始まった<wbr>もの<wbr>づくりは、<br class="sp">少し<wbr>ずつ<wbr>広がっていった。</span></p>
       <p class="rv"><span class="sl2">私たちだけの<wbr>力で<wbr>歩んできた<wbr>30年ではない。</span><span class="sl2">ともに<wbr>悩み、<wbr>挑戦してくれた<wbr>仲間が<wbr>いた。</span><span class="sl2 nw">そして、<wbr>私たちの<wbr>道具を<wbr>手に、<wbr>フィールドへ<wbr>向かってくれる<wbr>釣り<wbr>人たちが<wbr>いた。</span><span class="sl2">その<wbr>一つ<wbr>ひとつの<wbr>出会いが、<wbr>今日の<wbr>APIAを<wbr>つくっている。</span></p>
-      <p class="rv"><span class="sl2">30年。</span><span class="sl2">長い<wbr>時間のようでいて、<wbr>思えばまだ<wbr>道半ばなのかもしれない。</span><span class="sl2">あの<wbr>日の<wbr>もの<wbr>づくりに<wbr>込めた<wbr>想いは、<wbr>今も<wbr>変わらず<wbr>ここに<wbr>ある。</span></p>
+      <p class="rv"><span class="sl2">30年。</span><span class="sl2">長い<wbr>時間のようでいて、<br class="sp">思えばまだ<wbr>道半ばなのかもしれない。</span><span class="sl2">あの<wbr>日の<wbr>もの<wbr>づくりに<wbr>込めた<wbr>想いは、<wbr>今も<wbr>変わらず<wbr>ここに<wbr>ある。</span></p>
       </div>
       <button type="button" class="moreb" data-t="proMore" aria-expanded="false" aria-controls="proMore"><span>続きを読む</span><i></i></button>
     </div>
@@ -1685,6 +1685,17 @@ var j=document.querySelector('.jump');if(j&&'IntersectionObserver'in window){var
 /* ONLINE BATTLE：COMING SOON枠を見出しと同じ幅に */
 #battle .bw{display:inline-block;max-width:100%}
 #battle .bw .bcs{display:flex!important;width:100%;box-sizing:border-box}
+</style>
+<style id="fl-css">
+br.sp{display:none}
+@media(max-width:700px){br.sp{display:inline}.pro .prose .sl2.fit{white-space:nowrap!important;text-wrap:nowrap!important;font-size:clamp(11px,calc((100vw - 90px)/23.4),15.5px)!important;letter-spacing:.04em}}
+/* NEXT 30：文をつなげて通常の段落として流す（PC・SP） */
+.future .nxt p:not(.sig) .sl2{display:inline!important;text-wrap:wrap!important}
+.future .nxt p:not(.sig) .sl2.nw{white-space:normal!important}
+.future .nxt p.sig .sl2{display:block!important}
+/* ストーリー／3人の言葉：左右マージンを揃え、両端揃え */
+.s2-rhero,.s2-chap,.s2-rend,.s3-rhero,.s3-chap,.s3-rend,.s3-gal{margin-left:auto!important;margin-right:auto!important}
+.s2-chap p:not(.s2-pq),.s3-chap p:not(.s3-pq){text-align:justify!important;text-justify:inter-character}
 </style>
 </body>
 </html>
