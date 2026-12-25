@@ -1697,7 +1697,8 @@ br.sp{display:none}
 .s2-rhero,.s2-chap,.s2-rend,.s3-rhero,.s3-chap,.s3-rend,.s3-gal{margin-left:auto!important;margin-right:auto!important}
 .s2-chap p,.s3-chap p{text-align:left!important;letter-spacing:.04em!important}
 /* PROLOGUE（SP）：文をつなげて通常の段落として流す */
-@media(max-width:700px){.pro .prose p:not(.hl) .sl2{display:inline!important;text-wrap:wrap!important}}
+@media(max-width:700px){.pro .prose p:not(.hl) .sl2{display:inline!important;text-wrap:wrap!important}.pro .prose p:not(.hl) .sl2::after{content:"\200b"}.pro .prose .ib{display:inline!important}}
+.future .nxt p:not(.sig) .sl2::after{content:"\200b"}
 /* NEXT 30：右端を揃える */
 .future .nxt p:not(.sig){text-align:justify!important;text-justify:inter-character}
 </style>
