@@ -1305,8 +1305,9 @@ function open(i){cur=i;const d=D[i];
  B.innerHTML=h;B.scrollTop=0;
  rail.innerHTML='<div class="s2-rh">CHAPTERS</div>'+d.ch.map((c,k)=>`<button data-k="${k}"><b>${pad(k+1)}</b><span>${c.h}</span></button>`).join('')+`<div class="s2-rt2">約${rt(i)}分</div>`;
  chips.innerHTML=d.ch.map((c,k)=>`<button data-k="${k}">${pad(k+1)}</button>`).join('');
- R.classList.add('s2-on');document.documentElement.style.overflow='hidden';spy();}
-function close(){R.classList.remove('s2-on');document.documentElement.style.overflow=''}
+ R.classList.add('s2-on');rsTop(B);document.documentElement.style.overflow='hidden';spy();}
+function close(){R.classList.remove('s2-on');B.scrollTop=0;document.documentElement.style.overflow=''}
+function rsTop(B){var u=0,f=function(){u=1};['wheel','touchstart','keydown','mousedown'].forEach(function(t){B.addEventListener(t,f,{once:true,passive:true})});var z=function(){if(!u)B.scrollTop=0};B.scrollTop=0;requestAnimationFrame(function(){z();requestAnimationFrame(z)});[80,200,450].forEach(function(t){setTimeout(z,t)})}
 function spy(){const cs=[...B.querySelectorAll('.s2-chap')];let a=0;cs.forEach((c,k)=>{if(c.offsetTop-B.scrollTop<B.clientHeight*.4)a=k});
  document.querySelectorAll('#s2rail button,#s2chips button').forEach(b=>b.classList.toggle('s2-on',+b.dataset.k===a));
  const m=B.scrollHeight-B.clientHeight;document.getElementById('s2rpg').style.width=(m>0?B.scrollTop/m*100:0)+'%';}
@@ -1344,8 +1345,9 @@ function openV(id){
  B.innerHTML=h;B.scrollTop=0;
  rail.innerHTML='<div class="s3-rh">CHAPTERS</div>'+V.ch.map((c,k)=>`<button data-k="${k}"><b>${pad(k+1)}</b><span>${c.h}</span></button>`).join('')+`<div class="s3-rt2">約${rt}分</div>`;
  chips.innerHTML=V.ch.map((c,k)=>`<button data-k="${k}">${pad(k+1)}</button>`).join('');
- R.classList.add('s3-on');document.documentElement.style.overflow='hidden';spy();}
-function close(){R.classList.remove('s3-on');document.documentElement.style.overflow=''}
+ R.classList.add('s3-on');rsTop(B);document.documentElement.style.overflow='hidden';spy();}
+function close(){R.classList.remove('s3-on');B.scrollTop=0;document.documentElement.style.overflow=''}
+function rsTop(B){var u=0,f=function(){u=1};['wheel','touchstart','keydown','mousedown'].forEach(function(t){B.addEventListener(t,f,{once:true,passive:true})});var z=function(){if(!u)B.scrollTop=0};B.scrollTop=0;requestAnimationFrame(function(){z();requestAnimationFrame(z)});[80,200,450].forEach(function(t){setTimeout(z,t)})}
 function spy(){const cs=[...B.querySelectorAll('.s3-chap')];let a=0;cs.forEach((c,k)=>{if(c.offsetTop-B.scrollTop<B.clientHeight*.4)a=k});
  document.querySelectorAll('#s3rail button,#s3chips button').forEach(b=>b.classList.toggle('s3-on',+b.dataset.k===a));
  const m=B.scrollHeight-B.clientHeight;document.getElementById('s3rpg').style.width=(m>0?B.scrollTop/m*100:0)+'%';}
@@ -1635,7 +1637,7 @@ nav.top .snsH a{width:30px;height:30px}
 .moreb[aria-expanded="true"] i{transform:rotate(-135deg) translate(-2px,0)}
 .pro .prose .moreb{display:flex;margin-top:30px}
 .future .nxt .moreb{margin:6px auto 0;display:flex}
-.pro .prose p:nth-of-type(2)::after,.future .nxt>p:nth-of-type(2)::after{content:"";display:block}.future .nxt p.sig .stl{font-family:var(--disp);letter-spacing:.2em;color:var(--gold-hi);margin-bottom:.6em}.future .nxt p.sig{text-align:right}.s3-gal{max-width:680px;margin:46px 0 10px;display:grid;gap:14px}.s3-gal figure{margin:0}.s3-gal img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12)}</style>
+.pro .prose p:nth-of-type(2)::after,.future .nxt>p:nth-of-type(2)::after{content:"";display:block}.future .nxt p.sig .stl{font-family:var(--disp);letter-spacing:.2em;color:var(--gold-hi);margin-bottom:.6em}.future .nxt p.sig{text-align:right}.s3-gal{max-width:680px;margin:46px 0 10px;display:grid;gap:14px}.s3-gal figure{margin:0}.s3-gal img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12)}.s2-rbody,.s3-rbody{scroll-behavior:auto!important;overflow-anchor:none}</style>
 <script>document.querySelectorAll('.moreb').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t),open=t.hasAttribute('hidden');if(open){t.removeAttribute('hidden');t.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});b.setAttribute('aria-expanded','true');b.firstChild.textContent='閉じる'}else{t.setAttribute('hidden','');b.setAttribute('aria-expanded','false');b.firstChild.textContent='続きを読む';var r=b.closest('section');if(r)r.scrollIntoView({block:'start'})}})});</script>
 </body>
 </html>
