@@ -1305,8 +1305,11 @@ function open(i){cur=i;const d=D[i];
  B.innerHTML=h;B.scrollTop=0;
  rail.innerHTML='<div class="s2-rh">CHAPTERS</div>'+d.ch.map((c,k)=>`<button data-k="${k}"><b>${pad(k+1)}</b><span>${c.h}</span></button>`).join('')+`<div class="s2-rt2">約${rt(i)}分</div>`;
  chips.innerHTML=d.ch.map((c,k)=>`<button data-k="${k}">${pad(k+1)}</button>`).join('');
- R.classList.add('s2-on');rsTop(B);document.documentElement.style.overflow='hidden';spy();}
-function close(){R.classList.remove('s2-on');B.scrollTop=0;document.documentElement.style.overflow=''}
+ hOpen();R.classList.add('s2-on');rsTop(B);document.documentElement.style.overflow='hidden';spy();}
+let pushed=false;function hOpen(){if(!pushed){history.pushState({apiaOv:'s2'},'');pushed=true}}
+function doClose(){R.classList.remove('s2-on');B.scrollTop=0;document.documentElement.style.overflow=''}
+function close(){if(pushed){history.back()}else doClose()}
+addEventListener('popstate',()=>{if(pushed){pushed=false;doClose()}});
 function rsTop(B){var u=0,f=function(){u=1};['wheel','touchstart','keydown','mousedown'].forEach(function(t){B.addEventListener(t,f,{once:true,passive:true})});var z=function(){if(!u)B.scrollTop=0};B.scrollTop=0;requestAnimationFrame(function(){z();requestAnimationFrame(z)});[80,200,450].forEach(function(t){setTimeout(z,t)})}
 function spy(){const cs=[...B.querySelectorAll('.s2-chap')];let a=0;cs.forEach((c,k)=>{if(c.offsetTop-B.scrollTop<B.clientHeight*.4)a=k});
  document.querySelectorAll('#s2rail button,#s2chips button').forEach(b=>b.classList.toggle('s2-on',+b.dataset.k===a));
@@ -1333,7 +1336,7 @@ const P=[
  {id:'muraoka',n:'村岡 昌憲',e:'MURAOKA MASANORI',on:true,q:'私の釣り人生において、アピアはとても大きな存在です。',qs:'初代Foojin’Z 開発監修者'},
  {id:'hamamoto',n:'濱本 国彦',e:'HAMAMOTO KUNIHIKO',on:true,q:'俺もアピアもまだ折り返したばかりです。（笑）',qs:'戦友と歩んだ道のり。'},];
 const pad=n=>String(n).padStart(2,'0');
-document.getElementById('s3vc').innerHTML=P.map(p=>`<${p.on?'button':'div'} class="s3-vk ${p.on?'s3-on':'s3-off'}" ${p.on?'data-open="'+p.id+'"':''}><div class="s3-im"><img src="${IM[p.id]}" alt="${p.n}"><span class="s3-st">${p.on?'約'+rtOf(VS[p.id])+'分':'COMING SOON'}</span><div class="s3-nm"><b>${p.n}</b><span>${p.e}</span></div></div><div class="s3-bd">${p.on?`<div class="s3-q">${p.q}<small>— ${p.qs}</small></div><div class="s3-mt">${p.on?VS[p.id].ch.length:0} CHAPTERS</div><span class="s3-go">読む<i>→</i></span>`:`<div class="s3-q s3-dim">30年の想いを、執筆中です。</div><div class="s3-mt">— CHAPTERS</div><span class="s3-go">COMING SOON</span>`}</div></${p.on?'button':'div'}>`).join('');
+document.getElementById('s3vc').innerHTML=P.map(p=>`<${p.on?'button':'div'} class="s3-vk ${p.on?'s3-on':'s3-off'}" ${p.on?'data-open="'+p.id+'"':''}><div class="s3-im"><img src="${IM[p.id]}" alt="${p.n}"><span class="s3-st">${p.on?'約'+rtOf(VS[p.id])+'分':'COMING SOON'}</span><div class="s3-nm"><b>${p.n}</b><span>${p.e}</span></div></div><div class="s3-bd">${p.on?`<div class="s3-q">${VS[p.id].t}</div><div class="s3-mt">${p.on?VS[p.id].ch.length:0} CHAPTERS</div><span class="s3-go">読む<i>→</i></span>`:`<div class="s3-q s3-dim">30年の想いを、執筆中です。</div><div class="s3-mt">— CHAPTERS</div><span class="s3-go">COMING SOON</span>`}</div></${p.on?'button':'div'}>`).join('');
 const R=document.getElementById('s3rdr'),B=document.getElementById('s3rbody'),rail=document.getElementById('s3rail'),chips=document.getElementById('s3chips');
 function openV(id){
  V=VS[id]||V0;rt=rtOf(V);
@@ -1345,8 +1348,11 @@ function openV(id){
  B.innerHTML=h;B.scrollTop=0;
  rail.innerHTML='<div class="s3-rh">CHAPTERS</div>'+V.ch.map((c,k)=>`<button data-k="${k}"><b>${pad(k+1)}</b><span>${c.h}</span></button>`).join('')+`<div class="s3-rt2">約${rt}分</div>`;
  chips.innerHTML=V.ch.map((c,k)=>`<button data-k="${k}">${pad(k+1)}</button>`).join('');
- R.classList.add('s3-on');rsTop(B);document.documentElement.style.overflow='hidden';spy();}
-function close(){R.classList.remove('s3-on');B.scrollTop=0;document.documentElement.style.overflow=''}
+ hOpen();R.classList.add('s3-on');rsTop(B);document.documentElement.style.overflow='hidden';spy();}
+let pushed=false;function hOpen(){if(!pushed){history.pushState({apiaOv:'s3'},'');pushed=true}}
+function doClose(){R.classList.remove('s3-on');B.scrollTop=0;document.documentElement.style.overflow=''}
+function close(){if(pushed){history.back()}else doClose()}
+addEventListener('popstate',()=>{if(pushed){pushed=false;doClose()}});
 function rsTop(B){var u=0,f=function(){u=1};['wheel','touchstart','keydown','mousedown'].forEach(function(t){B.addEventListener(t,f,{once:true,passive:true})});var z=function(){if(!u)B.scrollTop=0};B.scrollTop=0;requestAnimationFrame(function(){z();requestAnimationFrame(z)});[80,200,450].forEach(function(t){setTimeout(z,t)})}
 function spy(){const cs=[...B.querySelectorAll('.s3-chap')];let a=0;cs.forEach((c,k)=>{if(c.offsetTop-B.scrollTop<B.clientHeight*.4)a=k});
  document.querySelectorAll('#s3rail button,#s3chips button').forEach(b=>b.classList.toggle('s3-on',+b.dataset.k===a));
@@ -1647,5 +1653,17 @@ nav.top .snsH a{width:30px;height:30px}
 </style>
 <script>(function(){var b=document.createElement('button');b.className='totop';b.type='button';b.setAttribute('aria-label','ページ上部へ戻る');b.textContent='↑';document.body.appendChild(b);b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});var t=0;function f(){b.classList.toggle('on',window.scrollY>700)}window.addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;f()})}},{passive:true});f();
 var j=document.querySelector('.jump');if(j&&'IntersectionObserver'in window){var as=[].slice.call(j.querySelectorAll('a'));var m={};as.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)m[a.getAttribute('href')]=s});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){as.forEach(function(a){a.classList.toggle('on','#'+e.target.id===a.getAttribute('href'))})}})},{rootMargin:'-35% 0px -60% 0px'});Object.keys(m).forEach(function(k){io.observe(m[k])})}})();</script>
+<style id="uni-css">
+.pro .prose p,.future .nxt p,.nstd .nsb p{font-size:17px!important;line-height:2.05!important;letter-spacing:.04em!important;font-weight:500;text-align:left;color:inherit;word-break:normal!important;line-break:strict;overflow-wrap:break-word}
+.nstd .nsb p{color:#d8d6cd}
+.pro .prose p.hl,.nstd .nsb p.nl1{font-size:clamp(21px,2.4vw,30px)!important;font-weight:900;line-height:1.7!important;color:#fff}
+.pro .prose p+p,.nstd .nsb p+p,.pro .prose .more>p:first-child{margin:1.8em 0 0!important}
+.future .nxt p{margin:0 0 1.8em!important}
+.pro .prose p .sl2,.future .nxt p .sl2,.nstd .nsb p .sl2{display:block;text-wrap:balance}
+.pro .prose p .sl2.nw{text-wrap:wrap}
+.pro .prose,.future .nxt,.nstd .nsb{max-width:820px}
+@media(min-width:861px){.pro .prose{max-width:min(892px,92vw)!important}.future .nxt{max-width:820px!important}}
+@media(max-width:700px){.pro .prose p,.future .nxt p,.nstd .nsb p{font-size:15.5px!important;line-height:2!important}.pro .prose p.hl,.nstd .nsb p.nl1{font-size:20px!important}}
+</style>
 </body>
 </html>
