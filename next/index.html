@@ -1856,7 +1856,11 @@ document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape'){e.stopImmediatePropagation();close()}else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)},true);
 })();</script>
 <style id="scan-ph">.scan .tp p .ph{white-space:nowrap}</style>
-<style id="nx-br">/* 戻す場合は下の1行を有効化 */
-/*.future .nxt br.nxbr{display:none}*/</style>
+<style id="nx-br">/* NEXT 30：。で改行。戻す場合はこのstyleを削除 */
+.future .nxt p br.nxbr{display:inline!important}</style>
+<style id="hc-flow">/* HISTORYカード：左揃え・折返しは自然な位置（削除で元に戻る） */
+#history:not(#_):not(#_) .hc .cap,#history:not(#_):not(#_) .hc .cap *,#history:not(#_):not(#_) .hc.chap p,#history:not(#_):not(#_) .hc.chap h3{text-align:left!important;text-align-last:left!important;word-break:normal!important;line-break:auto!important;overflow-wrap:break-word!important;letter-spacing:.02em!important;text-wrap:wrap!important}
+#history .hc wbr{display:none}
+</style>
 </body>
 </html>
