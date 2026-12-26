@@ -492,7 +492,7 @@ function wrap(root,max,hard){
 window.WRAPJP=wrap;
 })();
 
-(function(){function r(){window.WRAPJP&&window.WRAPJP(document.body,6,8)}if(document.readyState==='complete')r();else addEventListener('load',r)})();
+(function(){function r(){window.WRAPJP&&(matchMedia('(max-width:700px)').matches?window.WRAPJP(document.body,4,6):window.WRAPJP(document.body,6,8))}if(document.readyState==='complete')r();else addEventListener('load',r)})();
 </script>
 <style id="nav-grp">
 @media(min-width:861px){
@@ -504,4 +504,5 @@ nav.top .links a.d:not(.on):hover{color:#fff}
 </style>
 <style id="vtt-css">#movie .mvt{font-size:clamp(20px,3.2vw,40px);line-height:1.5;word-break:keep-all;text-align:left}@media(max-width:700px){#movie .mvt{font-size:20px}}</style>
 <style id="bbtn-fix">.bbtn{flex:0 0 auto!important}.bbtn span,.bbtn b{white-space:nowrap}@media(max-width:600px){.bbtn{flex:1 1 100%!important}}</style>
+<style id="sp-just">@media(max-width:700px){.md .tx p,.ch .tx p,.intro p{text-align:justify!important;text-justify:inter-character;letter-spacing:.03em!important}}</style>
 </body></html>
