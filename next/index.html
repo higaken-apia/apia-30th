@@ -174,7 +174,6 @@ section{position:relative;padding:140px 0}
 .hc:hover .im img{transform:scale(1.08) rotate(-1.5deg)}
 .hc .yy{position:absolute;left:18px;top:6px;font-family:var(--disp);font-weight:700;font-size:78px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,162,75,.75)}
 .hc .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 55%);font-size:14px;line-height:1.7}
-.hc.hl .cap::before{content:"★ MILESTONE";display:block;font-family:var(--disp);letter-spacing:.3em;font-size:10px;color:var(--gold);margin-bottom:4px}
 .hc.noimg .im::before{content:"APIA";font-family:var(--disp);font-size:90px;letter-spacing:.2em;color:rgba(201,162,75,.12)}
 .hc.chap{background:var(--gold);color:#1a1204;border:0;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
 .hc.chap .cn{font-family:var(--disp);letter-spacing:.35em;font-size:12px}
@@ -300,7 +299,6 @@ footer .logo{font-family:var(--disp);font-size:22px;letter-spacing:.45em;color:v
 .hc .yy{position:static;font-family:var(--disp);font-weight:700;font-size:clamp(54px,7vw,78px);line-height:1;color:var(--gold);-webkit-text-stroke:0;padding:16px 20px 0;letter-spacing:.02em;text-shadow:0 0 30px rgba(201,162,75,.25)}
 .hc .im{position:relative;inset:auto;flex:1;min-height:0;padding:8px 24px}
 .hc .cap{position:static;padding:16px 20px 20px;background:#0d0d0d;border-top:2px solid var(--gold);font-size:clamp(15px,1.8vw,18px);font-weight:700;line-height:1.65;color:#fff}
-.hc.hl .cap::before{content:"★ MILESTONE";display:block;font-family:var(--disp);letter-spacing:.3em;font-size:10px;color:var(--gold);margin-bottom:4px;font-weight:500}
 .hc.chap{height:min(60vh,540px)}
 @media(max-width:700px){.hc{flex-basis:78vw;height:min(58vh,500px)}.hc .cap{font-size:15.5px}}
 
@@ -1069,7 +1067,7 @@ const P=[["rs","SEABASS","Foojin’RS","これまで理想とされながら、�
 ["m2","SEABASS","MASTERPIECE120SL","シンキングモデルの常識を覆すハイレスポンス","products-mp120sl.jpg"],
 ["a","SEABASS","AILED'ORE85SSL","喰い渋るシーズンを攻略するミノー","products-ailed85ssl.jpg"],
 ["my","ROCK FISH","MAYOL70SL","マイクロベイトを攻略するディープダイバー","products-mayol70sl.jpg"]];
-if(document.getElementById('prods'))document.getElementById('prods').innerHTML=P.map(p=>`<a class="pc" href="https://www.apiajapan.com/" target="_blank"><div class="pimg"><img loading="lazy" src="${S}${p[4]}" alt="${p[2]}" onerror="this.remove()"></div><div class="b"><div class="k">${p[1]}</div><h4>${p[2]}</h4><p>${p[3]}</p></div></a>`).join('');
+if(document.getElementById('prods'))document.getElementById('prods').innerHTML=P.map(p=>`<a class="pc" href="https://www.apiajapan.com/" target="_blank" rel="noopener"><div class="pimg"><img loading="lazy" src="${S}${p[4]}" alt="${p[2]}" onerror="this.remove()"></div><div class="b"><div class="k">${p[1]}</div><h4>${p[2]}</h4><p>${p[3]}</p></div></a>`).join('');
 
 /* ---------- projects ---------- */
 const J=[["01","新製品発表","30周年を飾る新製品を発表。開発の裏側ストーリーとともに公開。","COMING SOON",S+'products-rs.png'],
@@ -1326,7 +1324,7 @@ function open(i){cur=i;const d=D[i];
 let pushed=false;function hOpen(){if(!pushed){history.pushState({apiaOv:'s2'},'');pushed=true}}
 function doClose(){R.classList.remove('s2-on');B.scrollTop=0;document.documentElement.style.overflow=''}
 function close(){if(pushed){history.back()}else doClose()}
-addEventListener('popstate',()=>{if(pushed){pushed=false;doClose()}});
+addEventListener('popstate',()=>{if(window.__lbOpen)return;if(pushed){pushed=false;doClose()}});
 function rsTop(B){var u=0,f=function(){u=1};['wheel','touchstart','keydown','mousedown'].forEach(function(t){B.addEventListener(t,f,{once:true,passive:true})});var z=function(){if(!u)B.scrollTop=0};B.scrollTop=0;requestAnimationFrame(function(){z();requestAnimationFrame(z)});[80,200,450].forEach(function(t){setTimeout(z,t)})}
 function spy(){const cs=[...B.querySelectorAll('.s2-chap')];let a=0;cs.forEach((c,k)=>{if(c.offsetTop-B.scrollTop<B.clientHeight*.4)a=k});
  document.querySelectorAll('#s2rail button,#s2chips button').forEach(b=>b.classList.toggle('s2-on',+b.dataset.k===a));
@@ -1371,7 +1369,7 @@ function openV(id){
 let pushed=false;function hOpen(){if(!pushed){history.pushState({apiaOv:'s3'},'');pushed=true}}
 function doClose(){R.classList.remove('s3-on');B.scrollTop=0;document.documentElement.style.overflow=''}
 function close(){if(pushed){history.back()}else doClose()}
-addEventListener('popstate',()=>{if(pushed){pushed=false;doClose()}});
+addEventListener('popstate',()=>{if(window.__lbOpen)return;if(pushed){pushed=false;doClose()}});
 function rsTop(B){var u=0,f=function(){u=1};['wheel','touchstart','keydown','mousedown'].forEach(function(t){B.addEventListener(t,f,{once:true,passive:true})});var z=function(){if(!u)B.scrollTop=0};B.scrollTop=0;requestAnimationFrame(function(){z();requestAnimationFrame(z)});[80,200,450].forEach(function(t){setTimeout(z,t)})}
 function spy(){const cs=[...B.querySelectorAll('.s3-chap')];let a=0;cs.forEach((c,k)=>{if(c.offsetTop-B.scrollTop<B.clientHeight*.4)a=k});
  document.querySelectorAll('#s3rail button,#s3chips button').forEach(b=>b.classList.toggle('s3-on',+b.dataset.k===a));
@@ -1827,12 +1825,35 @@ nav.top .links a.d:not(.on):hover{color:#fff}
 .s3-mem .s3-gal img{aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;transition:filter .25s,transform .25s}
 .s3-mem .s3-gal img:hover{filter:brightness(1.12);transform:translateY(-2px)}
 @media(max-width:700px){.s3-mem .s3-gal{grid-template-columns:repeat(2,1fr);gap:8px}.s3-cover img{max-height:46vh}.s3-mem{margin-top:48px!important}}
-#s3lb{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
-#s3lb.on{display:flex}#s3lb img{max-width:100%;max-height:92vh;object-fit:contain;border:1px solid rgba(255,255,255,.15)}
+#s3lb{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:64px 64px 56px;cursor:zoom-out}
+#s3lb.on{display:flex}
+#s3lb figure{margin:0;max-width:100%;max-height:100%;display:flex}
+#s3lb img{max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);object-fit:contain;border:1px solid rgba(255,255,255,.15);cursor:zoom-out}
+#s3lb .lbx{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 14px;background:#e60013;color:#fff;border:0;border-radius:24px;font:700 13px/1 var(--disp,sans-serif);letter-spacing:.12em;cursor:pointer}
+#s3lb .lbx i{position:absolute;display:none}
+#s3lb .lbx::before{content:"×";font-size:22px;line-height:.8;font-weight:400}
+#s3lb .lbp,#s3lb .lbn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#s3lb .lbp{left:12px}#s3lb .lbn{right:12px}
+#s3lb.one .lbp,#s3lb.one .lbn{display:none}
+#s3lb .lbc{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:12px var(--disp,sans-serif);letter-spacing:.3em;color:#c9a24b}
+#s3lb .lbh{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;color:#9a988f}
+@media(max-width:700px){#s3lb{padding:60px 8px 64px}#s3lb .lbp,#s3lb .lbn{top:auto;bottom:70px;transform:none;width:42px;height:42px}#s3lb .lbp{left:16px}#s3lb .lbn{right:16px}}
 </style>
-<script id="mem-js">(function(){var lb=document.createElement('div');lb.id='s3lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','写真の拡大');lb.innerHTML='<img alt="">';document.body.appendChild(lb);
-function close(){lb.classList.remove('on')}lb.addEventListener('click',close);
-document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('.s3-gal img')){lb.firstChild.src=t.currentSrc||t.src;lb.classList.add('on')}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on')){e.stopImmediatePropagation();close()}},true)})();</script>
+<script id="mem-js">(function(){
+var lb=document.createElement('div');lb.id='s3lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','写真の拡大表示');
+lb.innerHTML='<button type="button" class="lbx" aria-label="閉じる"><i></i><i></i><span>閉じる</span></button><button type="button" class="lbp" aria-label="前の写真">‹</button><figure><img alt=""></figure><button type="button" class="lbn" aria-label="次の写真">›</button><div class="lbc"></div><div class="lbh">画像以外の場所をタップ、または ブラウザの「戻る」で閉じます</div>';
+document.body.appendChild(lb);
+var im=lb.querySelector('img'),ct=lb.querySelector('.lbc'),list=[],idx=0,pushed=false;
+window.__lbOpen=false;
+function show(){var t=list[idx];im.src=t.currentSrc||t.src;im.alt=t.alt||'';ct.textContent=(idx+1)+' / '+list.length;lb.classList.toggle('one',list.length<2)}
+function open(t){list=[].slice.call(t.closest('.s3-gal').querySelectorAll('img'));idx=list.indexOf(t);show();lb.classList.add('on');window.__lbOpen=true;history.pushState({apiaLb:1},'');pushed=true}
+function hide(){lb.classList.remove('on');window.__lbOpen=false}
+function close(){if(pushed){history.back()}else hide()}
+function step(d){idx=(idx+d+list.length)%list.length;show()}
+window.addEventListener('popstate',function(){if(pushed){pushed=false;hide()}});
+lb.addEventListener('click',function(e){var c=e.target;if(c.closest('.lbp')){step(-1);return}if(c.closest('.lbn')){step(1);return}if(c.closest('.lbx')||c===lb||c.closest('figure')&&c.tagName!=='IMG'||c.tagName==='IMG'){close()}});
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('.s3-gal img'))open(t)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape'){e.stopImmediatePropagation();close()}else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)},true);
+})();</script>
 </body>
 </html>
